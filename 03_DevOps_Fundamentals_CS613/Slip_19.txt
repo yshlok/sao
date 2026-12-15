@@ -1,0 +1,48 @@
+SLIP 19 - DevOps Fundamentals (CS-613-MJP) | Windows 10 Guide
+=================================================================
+
+Q.1) Git and GitHub Repository Management (`project.md`, `feature-branch`, merge into `main`, push). [13 M]
+
+Steps:
+1. Create empty repo on GitHub (`Repo1`).
+2. Locally:
+   mkdir Repo1 && cd Repo1
+   git init
+   echo "# Hypothetical Project" > project.md
+   git add project.md
+   git commit -m "Initial commit: added project.md"
+   git branch -M main
+   git remote add origin https://github.com/<USERNAME>/Repo1.git
+   git push -u origin main
+3. Branch & Merge:
+   git checkout -b feature-branch
+   echo "Added extra details" >> project.md
+   git add project.md
+   git commit -m "Feature branch update"
+   git checkout main
+   git merge feature-branch
+   git push origin main
+
+-----------------------------------------------------------------
+
+Q.2) Push simple project to GitHub, create new branch, merge into main, display chronological history of commits. [13 M]
+
+Steps:
+1. Create empty repo on GitHub (`Repo2`).
+2. Locally:
+   mkdir Repo2 && cd Repo2
+   git init
+   echo "Hello" > app.txt
+   git add app.txt && git commit -m "First commit"
+   git branch -M main
+   git remote add origin https://github.com/<USERNAME>/Repo2.git
+   git push -u origin main
+3. New branch & merge:
+   git checkout -b feature
+   echo "New feature" >> app.txt
+   git add app.txt && git commit -m "Feature commit"
+   git checkout main
+   git merge feature
+   git push origin main
+4. Chronological history:
+   git log --reverse --oneline

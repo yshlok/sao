@@ -1,0 +1,54 @@
+SLIP 03 - DevOps Fundamentals (CS-613-MJP) | Windows 10 Guide
+=================================================================
+
+Q.1) Applying CI/CD Principles to Web Development Using Jenkins, Git, and Local HTTP Server (Apache or Nginx). [13 M]
+
+Steps on Windows 10:
+1. Web App + GitHub:
+   - Create folder WebCICD, create index.html (e.g., <h1>My CI/CD Website</h1>).
+   - Push to GitHub:
+     git init
+     git add index.html
+     git commit -m "Initial commit"
+     git branch -M main
+     git remote add origin https://github.com/<USERNAME>/WebCICD.git
+     git push -u origin main
+2. Start Local HTTP Server (Nginx on Windows):
+   - Extract Nginx to C:\nginx and run `start nginx` (serves C:\nginx\html at http://localhost:80 or port in nginx.conf).
+   - (Or Apache/XAMPP serving C:\xampp\htdocs).
+3. Configure Jenkins (http://localhost:8080):
+   - New Item -> "Web-CICD-Job" -> Freestyle project -> OK.
+   - Source Code Management -> Git -> paste GitHub URL, branch: */main.
+   - Build Triggers -> check "GitHub hook trigger for GITScm polling" (and/or Poll SCM: * * * * *).
+   - Build Steps -> Add build step -> "Execute Windows batch command":
+     xcopy /Y index.html "C:\nginx\html\"
+   - Save and click "Build Now".
+4. Verify & Demonstrate CI/CD:
+   - Open http://localhost (shows initial index.html).
+   - Edit index.html locally -> `git add .` -> `git commit -m "Update"` -> `git push origin main`.
+   - Jenkins runs build -> refresh http://localhost -> updated page appears!
+
+-----------------------------------------------------------------
+
+Q.2) Push simple project to GitHub, create a new branch, merge into main, display chronological history of commits. [13 M]
+
+Steps:
+1. Create project & push to main:
+   mkdir GitBranchDemo && cd GitBranchDemo
+   git init
+   echo "Main line" > app.txt
+   git add app.txt && git commit -m "Initial commit on main"
+   git branch -M main
+   git remote add origin https://github.com/<USERNAME>/GitBranchDemo.git
+   git push -u origin main
+2. Create new branch & commit:
+   git checkout -b feature
+   echo "Feature added" >> app.txt
+   git add app.txt && git commit -m "Added feature changes"
+   git push -u origin feature
+3. Merge feature into main & push:
+   git checkout main
+   git merge feature
+   git push origin main
+4. Display chronological commit history:
+   git log --reverse --oneline

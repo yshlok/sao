@@ -1,0 +1,38 @@
+SLIP 18 - DevOps Fundamentals (CS-613-MJP) | Windows 10 Guide
+=================================================================
+
+Q.1) Applying CI Principles to Web Development Using Jenkins, Git. [13 M]
+
+Steps:
+1. Create `index.html` in folder `CIWebApp`, `git init`, `git add index.html`, `git commit -m "Initial"`, push to GitHub (`main`).
+2. In Jenkins (`http://localhost:8080`) -> New Freestyle project:
+   - SCM: Git -> Repo URL + branch `*/main`.
+   - Build Triggers: `GitHub hook trigger for GITScm polling` or `Poll SCM` (`* * * * *`).
+   - Build Step -> Execute Windows batch command:
+     xcopy /Y index.html "C:\nginx\html\"
+   - Save -> Build Now.
+3. Push an update to `index.html` -> Jenkins runs CI build automatically!
+
+-----------------------------------------------------------------
+
+Q.2) Git and GitHub Repository Management (`project.md`, `feature-branch`, merge into `main`, push). [13 M]
+
+Steps:
+1. Create empty repo on GitHub.
+2. Locally:
+   mkdir ProjectRepo && cd ProjectRepo
+   git init
+   echo "# My Project" > project.md
+   git add project.md
+   git commit -m "Initial commit: added project.md"
+   git branch -M main
+   git remote add origin https://github.com/<USERNAME>/ProjectRepo.git
+   git push -u origin main
+3. Branching & Merging:
+   git checkout -b feature-branch
+   echo "Feature updates" >> project.md
+   git add project.md
+   git commit -m "Updated project.md in feature-branch"
+   git checkout main
+   git merge feature-branch
+   git push origin main

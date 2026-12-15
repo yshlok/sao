@@ -1,0 +1,51 @@
+SLIP 10 - DevOps Fundamentals (CS-613-MJP) | Windows 10 Guide
+=================================================================
+
+Q.1) Install Docker on your system and create a simple "Hello, World!" application using HTML.
+     Create Dockerfile (official web server base image), build image, tag it, run container on localhost:8080. [13 M]
+
+Steps on Windows 10:
+1. Ensure Docker Desktop is installed and running (`docker --version`).
+2. Create a folder `DockerHello` and `index.html` (see Sample_Projects\DockerHTML):
+   mkdir DockerHello && cd DockerHello
+   echo ^<h1^>Hello, World!^</h1^> > index.html
+3. Create `Dockerfile` (no extension):
+   FROM httpd:2.4
+   COPY index.html /usr/local/apache2/htdocs/
+   (OR using Nginx:
+   FROM nginx:alpine
+   COPY index.html /usr/share/nginx/html/index.html)
+4. Build and tag the image:
+   docker build -t hello-web:1.0 .
+5. Run container mapped to port 8080:
+   docker run -d --name hello-container -p 8080:80 hello-web:1.0
+6. Open browser -> http://localhost:8080 -> shows "Hello, World!".
+
+-----------------------------------------------------------------
+
+Q.2) Git and GitHub Repository Management:
+     Task 1: Local Git repo, create `project.md`, commit, push to GitHub.
+     Task 2: Create branch `feature-branch`, edit `project.md`, commit, switch to `main`, merge, push `main`. [13 M]
+
+Steps on Windows 10:
+1. Create an empty repository on GitHub (without README) and copy its URL.
+2. Task 1 (Initial Commit):
+   mkdir ProjectRepo && cd ProjectRepo
+   git init
+   echo "# My Project" > project.md
+   echo "This is a hypothetical DevOps project." >> project.md
+   git add project.md
+   git commit -m "Initial commit: added project.md"
+   git branch -M main
+   git remote add origin https://github.com/<USERNAME>/ProjectRepo.git
+   git push -u origin main
+3. Task 2 (Branching and Merging):
+   git checkout -b feature-branch
+   echo "## New Feature" >> project.md
+   echo "Added feature details in feature-branch." >> project.md
+   git add project.md
+   git commit -m "Updated project.md in feature-branch"
+   git checkout main
+   git merge feature-branch
+   git push origin main
+4. Refresh GitHub repo in browser to confirm the merged changes appear on `main`.

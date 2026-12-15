@@ -1,0 +1,47 @@
+SLIP 08 - DevOps Fundamentals (CS-613-MJP) | Windows 10 Guide
+=================================================================
+
+Q.1) Create a new file on a separate branch, make changes to this file, and merge into main branch using Bitbucket interface. [13 M]
+
+Steps:
+1. Clone your Bitbucket repo:
+   git clone https://bitbucket.org/<USERNAME>/<REPO>.git
+   cd <REPO>
+2. Create a separate branch and a new file:
+   git checkout -b feature
+   echo "Initial content" > notes.txt
+   git add notes.txt
+   git commit -m "Created notes.txt on feature branch"
+3. Make changes to the file and commit again:
+   echo "Updated content" >> notes.txt
+   git add notes.txt
+   git commit -m "Updated notes.txt"
+   git push -u origin feature
+4. Merge using Bitbucket Web Interface:
+   - Open your repo on bitbucket.org -> Click "Pull requests" -> "Create pull request".
+   - Select Source: `feature` -> Destination: `main`.
+   - Click "Create pull request" -> Review diff -> Click "Merge".
+5. Sync locally:
+   git checkout main
+   git pull origin main
+
+-----------------------------------------------------------------
+
+Q.2) Outline the process of setting up a CI/CD pipeline for a web application using Jenkins, Git, and a local HTTP server. Include Jenkins configuration, webhook setup, and build/deployment steps. [13 M]
+
+Complete Step-by-Step Outline (also perform/demonstrate if asked):
+1. Web Application & Git Setup:
+   - Create an `index.html` web application, run `git init`, `git add .`, `git commit -m "Initial"`, and push to GitHub (`main` branch).
+2. Local HTTP Server Setup (Windows 10):
+   - Install Nginx (e.g., `C:\nginx`) or Apache/XAMPP (`C:\xampp\htdocs`). Start server and verify `http://localhost` works.
+3. Jenkins Installation & Configuration:
+   - Install Jenkins on port 8080 (`http://localhost:8080`), install Git & GitHub plugins, add GitHub credentials (PAT) in Manage Jenkins -> Credentials.
+   - Create a **Freestyle project** -> Source Code Management: **Git** -> enter GitHub Repo URL and branch `*/main`.
+   - Under Build Triggers: check **GitHub hook trigger for GITScm polling**.
+4. Webhook Setup:
+   - Run `ngrok http 8080` to expose local Jenkins publicly.
+   - In GitHub Repo -> Settings -> Webhooks -> Add webhook -> Payload URL: `https://<ngrok-url>/github-webhook/`, Content type: `application/json`, Event: `Just the push event`.
+5. Build & Deployment Execution:
+   - Under Build Steps -> **Execute Windows batch command** (or Execute shell):
+     `xcopy /Y index.html "C:\nginx\html\"`
+   - Push any change to `index.html` -> GitHub triggers Webhook -> Jenkins pulls latest code, runs deployment script, and refreshes the live site on the local HTTP server.

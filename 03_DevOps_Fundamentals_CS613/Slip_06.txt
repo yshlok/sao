@@ -1,0 +1,45 @@
+SLIP 06 - DevOps Fundamentals (CS-613-MJP) | Windows 10 Guide
+=================================================================
+
+Q.1) Push simple project to GitLab, create new branch, merge into main, display chronological history of commits, pull changes locally. [13 M]
+
+Steps on Windows 10:
+1. Sign in to GitLab -> Click "New project" -> "Create blank project" (e.g., gitlab-demo, Public) -> Copy HTTPS URL.
+2. Clone locally:
+   git clone https://gitlab.com/<USERNAME>/gitlab-demo.git
+   cd gitlab-demo
+3. Create branch `feature`, add file, commit, push:
+   git checkout -b feature
+   echo "Hello from GitLab" > example.txt
+   git add example.txt
+   git commit -m "Added example.txt on feature branch"
+   git push -u origin feature
+4. On GitLab website:
+   - Go to Merge Requests -> "New merge request" -> Source: `feature`, Target: `main`.
+   - Submit Merge Request -> Click "Merge".
+5. Pull merged changes locally and view chronological history:
+   git checkout main
+   git pull origin main
+   git log --reverse --oneline
+
+-----------------------------------------------------------------
+
+Q.2) Push simple project to Bitbucket, create new branch, merge into main, display chronological history of commits, pull changes locally. [13 M]
+
+Steps on Windows 10:
+1. Sign in to Bitbucket -> Create new repository (e.g., bitbucket-demo) -> Copy HTTPS URL.
+2. Clone locally:
+   git clone https://bitbucket.org/<USERNAME>/bitbucket-demo.git
+   cd bitbucket-demo
+3. Create branch `feature`, add file, commit, push:
+   git checkout -b feature
+   echo "Hello from Bitbucket" > example.txt
+   git add example.txt
+   git commit -m "Added example.txt on feature branch"
+   git push -u origin feature
+4. On Bitbucket website:
+   - Click "Create pull request" -> Source: `feature`, Destination: `main` -> Click "Merge".
+5. Pull merged changes locally and view chronological history:
+   git checkout main
+   git pull origin main
+   git log --reverse --oneline

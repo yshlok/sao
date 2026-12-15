@@ -1,0 +1,37 @@
+SLIP 17 - DevOps Fundamentals (CS-613-MJP) | Windows 10 Guide
+=================================================================
+
+Q.1) Bitbucket Repository and Branch Management:
+     Task 1: Create repo on Bitbucket, clone locally, create branch `development`, add file, commit, push.
+     Task 2: Create PR to merge `development` into `main`, assign reviewer (self-review), comment, merge. [13 M]
+
+Steps:
+1. Create repo on bitbucket.org -> clone:
+   git clone https://bitbucket.org/<USERNAME>/<REPO>.git
+   cd <REPO>
+2. Branch & push:
+   git checkout -b development
+   echo "Feature in development" > app.txt
+   git add app.txt
+   git commit -m "Added app.txt in development branch"
+   git push -u origin development
+3. Bitbucket UI -> Create Pull Request (`development` -> `main`) -> Assign reviewer -> Comment -> Merge.
+
+-----------------------------------------------------------------
+
+Q.2) Create simple project, push on remote server (GitHub) using Git, perform operations, display chronological history of commits. [13 M]
+
+Steps:
+1. Create empty repo on GitHub (e.g., `GitHistoryDemo`).
+2. Locally:
+   mkdir GitHistoryDemo && cd GitHistoryDemo
+   git init
+   echo "Commit 1" > file.txt
+   git add file.txt && git commit -m "First commit"
+   echo "Commit 2" >> file.txt
+   git add file.txt && git commit -m "Second commit"
+   git branch -M main
+   git remote add origin https://github.com/<USERNAME>/GitHistoryDemo.git
+   git push -u origin main
+3. Display chronological history of commits:
+   git log --reverse --oneline

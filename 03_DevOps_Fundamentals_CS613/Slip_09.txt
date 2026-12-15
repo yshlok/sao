@@ -1,0 +1,56 @@
+SLIP 09 - DevOps Fundamentals (CS-613-MJP) | Windows 10 Guide
+=================================================================
+
+Q.1) Implement Bitbucket Operations Using Git:
+     Task 1: Create new repository on Bitbucket and clone it locally.
+     Task 2: Create example.txt, add and commit it, and create branch `feature`.
+     Task 3: Push `feature` branch to Bitbucket, create a pull request, review and merge it. [13 M]
+
+Steps on Windows 10:
+1. Task 1:
+   - Log in to bitbucket.org -> Create repository (e.g., `Assign4`) -> Copy HTTPS clone URL.
+   - In terminal:
+     git clone https://bitbucket.org/<USERNAME>/Assign4.git
+     cd Assign4
+2. Task 2:
+   - Create branch `feature` and switch to it:
+     git checkout -b feature
+   - Create `example.txt` with some text:
+     echo "Hello from Bitbucket!" > example.txt
+   - Stage and commit:
+     git status
+     git add example.txt
+     git commit -m "Add content to example.txt"
+3. Task 3:
+   - Push `feature` branch:
+     git push -u origin feature
+   - On Bitbucket website -> "Create pull request" (`feature` -> `main`).
+   - Add title/description, review the diff (or add a comment), and click "Merge".
+   - Locally pull updated main:
+     git checkout main
+     git pull origin main
+
+-----------------------------------------------------------------
+
+Q.2) Explain how to set up and manage dependencies in a Maven project. Describe structure of pom.xml, adding dependencies, and how Maven handles build automation (compile, test, JAR). [13 M]
+
+Clear Reference Guide (also check Sample_Projects\MavenDemo):
+1. Setting up Maven:
+   - Install JDK and Apache Maven, add `MAVEN_HOME\bin` to Windows PATH, verify with `mvn -version`.
+   - Standard directory layout:
+     - `pom.xml` (Project configuration at root)
+     - `src/main/java/` (Application source code)
+     - `src/test/java/` (Unit test code)
+     - `target/` (Generated compiled classes & JAR artifacts)
+2. Structure of `pom.xml` (Project Object Model):
+   - `<project>` root element
+   - `<modelVersion>4.0.0</modelVersion>`
+   - Coordinates: `<groupId>`, `<artifactId>`, `<version>`
+   - `<properties>`: Java compiler version (`maven.compiler.source/target`)
+   - `<dependencies>`: list of external libraries needed by the project
+3. Adding Dependencies:
+   - Inside `<dependencies>...</dependencies>`, add `<dependency>` blocks with `groupId`, `artifactId`, `version` (from Maven Central). Example: `junit` (with `<scope>test</scope>`) and `commons-lang3`. Maven automatically downloads JARs into local `.m2` cache.
+4. Build Automation Lifecycle Commands:
+   - `mvn compile` -> compiles `src/main/java` into `target/classes`
+   - `mvn test`    -> runs JUnit tests in `src/test/java` using Surefire plugin
+   - `mvn package` -> compiles, tests, and packages compiled code into `target/<artifactId>-<version>.jar`

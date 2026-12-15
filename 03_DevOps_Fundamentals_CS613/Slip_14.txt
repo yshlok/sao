@@ -1,0 +1,48 @@
+SLIP 14 - DevOps Fundamentals (CS-613-MJP) | Windows 10 Guide
+=================================================================
+
+Q.1) Bitbucket Repository Management:
+     Task 1: Create Bitbucket repo, clone locally, add README.md, push.
+     Task 2: Invite collaborator with "Read" access -> update to "Write" -> document access control changes in a separate file & push.
+     Task 3: Create branch `feature/update-readme`, update README.md, push, create PR & merge into main. [13 M]
+
+Steps:
+1. Task 1:
+   - On bitbucket.org -> Create repository (say `bitbucket-access-demo`) -> Copy clone URL.
+   - Locally:
+     git clone https://bitbucket.org/<USERNAME>/bitbucket-access-demo.git
+     cd bitbucket-access-demo
+     echo "# Bitbucket Access Demo" > README.md
+     git add README.md
+     git commit -m "Initial commit: added README.md"
+     git push -u origin main
+2. Task 2 (Access Controls):
+   - Bitbucket Repo -> **Repository settings** -> **User and group access** (or Repository permissions).
+   - Invite a friend/collaborator email with **Read** access -> Save.
+   - Change their permission from **Read** to **Write** -> Save (ask them to push a test commit, or verify Write permission).
+   - Document this locally in `access_control_log.txt`:
+     `Collaborator <email> invited with Read access, then upgraded to Write access.`
+     git add access_control_log.txt
+     git commit -m "Documented collaborator Read->Write access changes"
+     git push origin main
+3. Task 3 (Feature Branch & PR):
+   - git checkout -b feature/update-readme
+   - echo "Updated README via feature branch." >> README.md
+   - git add README.md
+   - git commit -m "Updated README.md"
+   - git push -u origin feature/update-readme
+   - On Bitbucket -> Create Pull Request (`feature/update-readme` -> `main`) -> Review & Merge!
+
+-----------------------------------------------------------------
+
+Q.2) Applying CI/CD Principles to Web Development Using Jenkins, Git and Local HTTP Server (Apache or Nginx). [13 M]
+
+Steps:
+1. Push `index.html` to GitHub (`main` branch).
+2. Run Nginx locally (`C:\nginx\nginx.exe`) or Apache (`C:\xampp\htdocs`).
+3. Jenkins Freestyle Job:
+   - SCM: Git -> GitHub URL (`*/main`).
+   - Trigger: GitHub hook trigger (with ngrok webhook) or Poll SCM (`* * * * *`).
+   - Build Step (Execute Windows batch command):
+     xcopy /Y index.html "C:\nginx\html\"
+4. Push update to `index.html` -> Jenkins deploys automatically -> refresh browser on localhost!

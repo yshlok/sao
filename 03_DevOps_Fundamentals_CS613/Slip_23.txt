@@ -1,0 +1,32 @@
+SLIP 23 - DevOps Fundamentals (CS-613-MJP) | Windows 10 Guide
+=================================================================
+
+Q.1) Applying CI Principles to Web Development Using Jenkins, Git. [13 M]
+
+Steps:
+1. Push `index.html` to GitHub (`main`).
+2. In Jenkins (`http://localhost:8080`) -> New Freestyle project:
+   - SCM: Git -> GitHub Repo URL (`*/main`).
+   - Trigger: GitHub hook trigger or Poll SCM (`* * * * *`).
+   - Build Step -> Execute Windows batch command:
+     xcopy /Y index.html "C:\nginx\html\"
+3. Push a change to `index.html` -> Jenkins automatically runs build!
+
+-----------------------------------------------------------------
+
+Q.2) Create simple project, push on remote server (GitHub) using Git, perform operations, display chronological history of commits. [13 M]
+
+Steps:
+1. Create empty repo on GitHub.
+2. Locally:
+   mkdir GitDemo23 && cd GitDemo23
+   git init
+   echo "V1" > readme.txt
+   git add readme.txt && git commit -m "First commit"
+   echo "V2" >> readme.txt
+   git add readme.txt && git commit -m "Second commit"
+   git branch -M main
+   git remote add origin https://github.com/<USERNAME>/GitDemo23.git
+   git push -u origin main
+3. Show chronological commit history:
+   git log --reverse --oneline

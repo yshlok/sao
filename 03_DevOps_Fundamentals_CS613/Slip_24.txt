@@ -1,0 +1,30 @@
+SLIP 24 - DevOps Fundamentals (CS-613-MJP) | Windows 10 Guide
+=================================================================
+
+Q.1) Create CI using Webhook and deploy a project using Jenkins Execute shell (Windows batch command on Windows 10). [13 M]
+
+Steps:
+1. Push `index.html` (and `Dockerfile` if deploying via Docker) to GitHub `main`.
+2. Start ngrok: `ngrok http 8080`
+3. GitHub Repo -> Settings -> Webhooks -> Add webhook:
+   - Payload URL: `https://<ngrok-url>/github-webhook/`
+   - Content type: `application/json`, Event: `Just the push event`.
+4. Jenkins Freestyle Job:
+   - SCM: Git -> Repo URL (`*/main`).
+   - Build Trigger: `GitHub hook trigger for GITScm polling`.
+   - Build Step (Execute Windows batch command):
+     xcopy /Y index.html "C:\nginx\html\"
+     (OR Docker deploy:
+      docker rm --force container1 || exit /b 0
+      docker build -t nginx-image1 .
+      docker run -d -p 8081:80 --name container1 nginx-image1)
+5. Push an edit -> Webhook triggers Jenkins -> deploys automatically!
+
+-----------------------------------------------------------------
+
+Q.2) Applying CI/CD Principles to Web Development Using Jenkins, Git and Local HTTP Server (Apache or Nginx). [13 M]
+
+Steps:
+1. Ensure Nginx (`C:\nginx`) or Apache (`C:\xampp\htdocs`) is running locally.
+2. Configure Jenkins Freestyle job connected to GitHub repo (`main`) copying updated `index.html` to `C:\nginx\html\`.
+3. Push update to `index.html` -> Jenkins triggers -> refresh http://localhost in browser to show live update!

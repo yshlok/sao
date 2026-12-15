@@ -1,0 +1,11 @@
+# Q.2 (b) Read two numbers and print their sum, difference, product and division
+a = float(input("Enter first number: "))
+b = float(input("Enter second number: "))
+
+print("Sum       :", a + b)
+print("Difference:", a - b)
+print("Product   :", a * b)
+if b != 0:
+    print("Division  :", a / b)
+else:
+    print("Division  : Cannot divide by zero")

@@ -1,0 +1,48 @@
+SLIP 05 - DevOps Fundamentals (CS-613-MJP) | Windows 10 Guide
+=================================================================
+
+Q.1) Push simple project to Bitbucket, create new branch, merge into main, display chronological history of commits. [13 M]
+
+Steps on Windows 10:
+1. Sign in to Bitbucket -> Create new repository (e.g., bitbucket-demo) -> Copy HTTPS clone URL.
+2. Clone & add initial file to main:
+   git clone https://bitbucket.org/<USERNAME>/bitbucket-demo.git
+   cd bitbucket-demo
+   echo "Initial file" > main.txt
+   git add main.txt
+   git commit -m "Initial commit on main"
+   git push -u origin main
+3. Create new branch, make changes, push:
+   git checkout -b feature
+   echo "Feature code" > feature.txt
+   git add feature.txt
+   git commit -m "Added feature.txt"
+   git push -u origin feature
+4. Merge feature into main (via Pull Request on Bitbucket or locally):
+   git checkout main
+   git merge feature
+   git push origin main
+5. Display chronological history:
+   git log --reverse --oneline
+
+-----------------------------------------------------------------
+
+Q.2) Push simple project to GitHub, create new branch, merge into main, display chronological history, and Pull changes to local machine. [13 M]
+
+Steps:
+1. Create repo on GitHub & clone it:
+   git clone https://github.com/<USERNAME>/github-demo.git
+   cd github-demo
+2. Create branch & push:
+   git checkout -b feature
+   echo "Hello GitHub" > hello.txt
+   git add hello.txt
+   git commit -m "Added hello.txt on feature branch"
+   git push -u origin feature
+3. On GitHub website:
+   - Click "Compare & pull request" -> "Create pull request" -> "Merge pull request" -> "Confirm merge".
+4. Pull merged changes to local machine:
+   git checkout main
+   git pull origin main
+5. Display chronological commit history:
+   git log --reverse --oneline

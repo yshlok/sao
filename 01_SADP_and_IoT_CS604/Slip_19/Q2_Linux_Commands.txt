@@ -1,0 +1,22 @@
+SLIP 19 - Q.2: Raspberry Pi Linux Terminal Commands
+===================================================
+
+ls       -> List files (ls -la for details)
+cd       -> Change directory (cd Desktop, cd ..)
+touch    -> Create empty file (touch demo.txt)
+mkdir    -> Create directory (mkdir testdir)
+rmdir    -> Remove empty directory (rmdir testdir)
+mv       -> Move/rename file (mv demo.txt newdemo.txt)
+rm       -> Delete file (rm newdemo.txt)
+man      -> Show command manual (man ls)
+tar      -> Archive files (tar -cvf backup.tar demo.txt)
+gzip     -> Compress file (gzip demo.txt)
+cat      -> Print file contents (cat demo.txt)
+more     -> View file page-by-page (more /etc/passwd)
+less     -> View file with scroll (less /etc/passwd)
+ps       -> View running processes (ps aux)
+sudo     -> Run command as root/admin (sudo apt update)
+cron     -> Schedule tasks (crontab -e, crontab -l)
+chown    -> Change owner (sudo chown pi:pi demo.txt)
+chgrp    -> Change group (sudo chgrp users demo.txt)
+ping     -> Check network connection (ping -c 4 google.com)

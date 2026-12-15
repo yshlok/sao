@@ -1,0 +1,4 @@
+Hello Raspberry Pi
+Python programming is easy
+IoT and Design Patterns practical exam
+Good luck
