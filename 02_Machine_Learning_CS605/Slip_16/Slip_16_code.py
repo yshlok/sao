@@ -1,10 +1,3 @@
-# %% [markdown]
-# # ML Slip 16 (CS-605-MJP)
-# - **Q.1:** Create a two-layered neural network with ReLU and Sigmoid activation function.
-# - **Q.2:** Implement Simple Linear Regression for Boston housing dataset.
-
-# %%
-# Q.1: Two-Layered Neural Network with ReLU and Sigmoid Activation Functions
 from sklearn.datasets import make_classification
 from sklearn.model_selection import train_test_split
 from sklearn.preprocessing import StandardScaler
@@ -21,7 +14,6 @@ try:
     from tensorflow.keras.models import Sequential
     from tensorflow.keras.layers import Dense
 
-    # Layer 1: Hidden layer with ReLU | Layer 2: Output layer with Sigmoid
     model = Sequential([
         Dense(16, activation="relu", input_shape=(X_train.shape[1],)),
         Dense(1, activation="sigmoid")
@@ -37,8 +29,6 @@ except Exception:
 
 print("Two-Layer NN (ReLU + Sigmoid) Accuracy:", accuracy_score(y_test, y_pred))
 
-# %%
-# Q.2: Simple Linear Regression for Boston Housing Dataset
 import os
 import pandas as pd
 import matplotlib.pyplot as plt

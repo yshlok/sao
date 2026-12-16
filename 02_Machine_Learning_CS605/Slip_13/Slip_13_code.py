@@ -1,10 +1,3 @@
-# %% [markdown]
-# # ML Slip 13 (CS-605-MJP)
-# - **Q.1:** Create RNN model and analyze Google stock price dataset; find increasing/decreasing trend for next day.
-# - **Q.2:** Simple Linear Regression for predicting house price.
-
-# %%
-# Q.1: RNN Model for Google Stock Price Trend Prediction
 import os
 import numpy as np
 import pandas as pd
@@ -15,7 +8,7 @@ if os.path.exists("Google_Stock_Price_Train.csv"):
     df_stock = pd.read_csv("Google_Stock_Price_Train.csv")
     prices = df_stock["Open"].astype(str).str.replace(",", "").astype(float).values.reshape(-1, 1)
 else:
-    # Realistic upward-trending synthetic stock series (100 days)
+
     np.random.seed(42)
     prices = (100 + np.cumsum(np.random.randn(100) * 1.2 + 0.3)).reshape(-1, 1)
 
@@ -44,7 +37,7 @@ try:
     last_seq = scaled[-seq_len:].reshape((1, seq_len, 1))
     next_scaled = model.predict(last_seq, verbose=0)
 except Exception:
-    # Lightweight fallback if TensorFlow isn't installed
+
     from sklearn.neural_network import MLPRegressor
     model = MLPRegressor(hidden_layer_sizes=(32,), max_iter=500, random_state=42)
     model.fit(X_seq, y_seq)
@@ -65,8 +58,6 @@ plt.ylabel("Price")
 plt.legend()
 plt.show()
 
-# %%
-# Q.2: Simple Linear Regression for House Price
 from sklearn.linear_model import LinearRegression
 
 df_house = pd.DataFrame({

@@ -1,9 +1,7 @@
-// Component Interface
 interface Car {
     void assemble();
 }
 
-// Concrete Component
 class BasicCar implements Car {
     @Override
     public void assemble() {
@@ -11,7 +9,6 @@ class BasicCar implements Car {
     }
 }
 
-// Base Decorator
 abstract class CarDecorator implements Car {
     protected Car car;
 
@@ -25,7 +22,6 @@ abstract class CarDecorator implements Car {
     }
 }
 
-// Concrete Decorators
 class SportsCar extends CarDecorator {
     public SportsCar(Car car) {
         super(car);

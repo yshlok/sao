@@ -1,10 +1,3 @@
-# %% [markdown]
-# # ML Slip 21 (CS-605-MJP)
-# - **Q.1:** Multiple Linear Regression for house price dataset (train/test split & predict).
-# - **Q.2:** Linear SVM using `UniversalBank.csv`.
-
-# %%
-# Q.1: Multiple Linear Regression for House Price Dataset
 import os
 import pandas as pd
 from sklearn.model_selection import train_test_split
@@ -26,8 +19,6 @@ lr = LinearRegression().fit(X_train, y_train)
 print("Predictions:", lr.predict(X_test))
 print("R2 Score   :", r2_score(y_test, lr.predict(X_test)))
 
-# %%
-# Q.2: Linear SVM using UniversalBank.csv
 from sklearn.preprocessing import StandardScaler
 from sklearn.svm import SVC
 from sklearn.metrics import accuracy_score

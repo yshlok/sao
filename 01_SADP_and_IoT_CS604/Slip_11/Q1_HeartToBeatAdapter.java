@@ -1,4 +1,3 @@
-// Target Interface expected by Client/Controller
 interface BeatModelInterface {
     void initialize();
     void on();
@@ -7,13 +6,11 @@ interface BeatModelInterface {
     int getBPM();
 }
 
-// Adaptee Interface (Heart Model)
 interface HeartModelInterface {
     int getHeartRate();
     void registerBeatObserver();
 }
 
-// Concrete Adaptee
 class HeartModel implements HeartModelInterface {
     private int heartRate = 72;
 
@@ -28,7 +25,6 @@ class HeartModel implements HeartModelInterface {
     }
 }
 
-// Adapter: Adapts HeartModelInterface to BeatModelInterface
 class HeartAdapter implements BeatModelInterface {
     private HeartModelInterface heart;
 
@@ -57,7 +53,7 @@ public class Q1_HeartToBeatAdapter {
         beatModel.initialize();
         beatModel.on();
         System.out.println("Current Heart Rate (as BPM): " + beatModel.getBPM());
-        beatModel.setBPM(90); // Demonstrates adapting unsupported operation
+        beatModel.setBPM(90);
         beatModel.off();
     }
 }

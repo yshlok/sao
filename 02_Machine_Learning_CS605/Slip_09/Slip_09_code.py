@@ -1,10 +1,3 @@
-# %% [markdown]
-# # ML Slip 9 (CS-605-MJP)
-# - **Q.1:** Implement Ridge & Lasso Regression on `boston_houses.csv` (`RM` & `Price`), train/test split, fit line with Ridge, predict for 5 rooms, compare results.
-# - **Q.2:** Implement Linear SVM using `UniversalBank.csv`.
-
-# %%
-# Q.1: Ridge & Lasso Regression on boston_houses.csv (RM and Price)
 import os
 import pandas as pd
 import matplotlib.pyplot as plt
@@ -43,8 +36,6 @@ plt.title("Ridge Regression (RM vs Price)")
 plt.legend()
 plt.show()
 
-# %%
-# Q.2: Linear SVM using UniversalBank.csv
 from sklearn.preprocessing import StandardScaler
 from sklearn.svm import SVC
 from sklearn.metrics import accuracy_score, classification_report

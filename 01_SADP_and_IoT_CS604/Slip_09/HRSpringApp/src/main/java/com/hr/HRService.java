@@ -10,10 +10,19 @@ public class HRService {
     }
 
     public void showAllEmployees() {
-        System.out.println("--- HR Employee Directory ---");
         for (Employee e : employees) {
             System.out.println(e);
         }
+    }
+
+    public void findEmployeeById(int empId) {
+        for (Employee e : employees) {
+            if (e.getId() == empId) {
+                System.out.println("Found: " + e);
+                return;
+            }
+        }
+        System.out.println("Employee not found: " + empId);
     }
 
     public void giveRaise(int empId, double bonus) {

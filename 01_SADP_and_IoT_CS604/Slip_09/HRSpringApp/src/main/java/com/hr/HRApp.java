@@ -9,6 +9,7 @@ public class HRApp {
         HRService hr = (HRService) context.getBean("hrService");
 
         hr.showAllEmployees();
+        hr.findEmployeeById(102);
         hr.giveRaise(101, 5000);
         hr.showAllEmployees();
     }

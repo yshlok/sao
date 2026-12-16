@@ -1,4 +1,3 @@
-// Abstract Product
 abstract class Pizza {
     String name;
 
@@ -9,7 +8,6 @@ abstract class Pizza {
     public String getName() { return name; }
 }
 
-// Concrete Products
 class NyStyleCheesePizza extends Pizza {
     public NyStyleCheesePizza() {
         name = "NY Style Sauce and Cheese Pizza";
@@ -39,7 +37,6 @@ class ChicagoStyleVeggiePizza extends Pizza {
     }
 }
 
-// Creator (Factory Method)
 abstract class PizzaStore {
     public Pizza orederPizza(String type) {
         Pizza pizza = createPizza(type);
@@ -54,7 +51,6 @@ abstract class PizzaStore {
         return pizza;
     }
 
-    // Factory Method implemented by subclasses
     protected abstract Pizza createPizza(String type);
 }
 

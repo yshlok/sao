@@ -1,9 +1,7 @@
-// Thread-safe Singleton using Double-Checked Locking
 class ThreadSafeSingleton {
-    // volatile ensures changes are immediately visible across all threads
+
     private static volatile ThreadSafeSingleton instance;
 
-    // Private constructor prevents instantiation from other classes
     private ThreadSafeSingleton() {
         System.out.println("Singleton Instance Created by: " + Thread.currentThread().getName());
     }

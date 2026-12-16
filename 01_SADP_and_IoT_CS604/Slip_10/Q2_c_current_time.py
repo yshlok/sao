@@ -1,4 +1,3 @@
-# Q.2 (c) Print current time 10 times with an interval of 10 seconds
 import time
 from datetime import datetime
 

@@ -1,10 +1,3 @@
-# %% [markdown]
-# # ML Slip 28 (CS-605-MJP)
-# - **Q.1:** Categorize news text into 20 newsgroup categories using Multinomial Naive Bayes.
-# - **Q.2:** Classify Iris flowers dataset using SVM, predict flower type from input measurements, and find accuracy of all SVM kernels.
-
-# %%
-# Q.1: Multinomial Naive Bayes on 20 Newsgroups
 from sklearn.feature_extraction.text import CountVectorizer
 from sklearn.naive_bayes import MultinomialNB
 from sklearn.metrics import accuracy_score
@@ -27,8 +20,6 @@ vec = CountVectorizer()
 mnb = MultinomialNB().fit(vec.fit_transform(X_tr), y_tr)
 print("Multinomial NB Accuracy:", accuracy_score(y_te, mnb.predict(vec.transform(X_te))))
 
-# %%
-# Q.2: Classify Iris Dataset using All SVM Kernels & Predict Flower Type
 from sklearn.datasets import load_iris
 from sklearn.model_selection import train_test_split
 from sklearn.svm import SVC
@@ -43,8 +34,7 @@ for k in kernels:
     acc = accuracy_score(y_test, svm.predict(X_test))
     print(f"Kernel = {k:8s} | Accuracy = {acc:.4f}")
 
-# Predict flower type using RBF SVM for given measurements
 best_svm = SVC(kernel="rbf").fit(X_train, y_train)
-sample = [[5.1, 3.5, 1.4, 0.2]] # [sepal length, sepal width, petal length, petal width]
+sample = [[5.1, 3.5, 1.4, 0.2]]
 pred_class = best_svm.predict(sample)[0]
 print(f"\nPredicted Iris Flower for {sample[0]}: {iris.target_names[pred_class]}")

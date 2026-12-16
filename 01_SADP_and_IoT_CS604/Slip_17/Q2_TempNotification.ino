@@ -1,4 +1,3 @@
-// Slip 17 - Q.2: Temperature Notification using Arduino (LM35 Sensor)
 const int tempPin = A0;
 const int alertPin = 13;
 const float thresholdTemp = 30.0;

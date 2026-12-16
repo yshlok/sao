@@ -1,10 +1,3 @@
-# %% [markdown]
-# # ML Slip 2 (CS-605-MJP)
-# - **Q.1:** Simple Linear Regression for predicting house price (find all null values and remove them first).
-# - **Q.2:** Agglomerative Clustering on Wholesale customer dataset to find annual spending clients in same region.
-
-# %%
-# Q.1: Simple Linear Regression for House Price (Find & Remove Nulls First)
 import os
 import numpy as np
 import pandas as pd
@@ -45,8 +38,6 @@ plt.title("Simple Linear Regression - House Price")
 plt.legend()
 plt.show()
 
-# %%
-# Q.2: Agglomerative Clustering on Wholesale Customer Dataset
 import scipy.cluster.hierarchy as sch
 from sklearn.preprocessing import StandardScaler
 from sklearn.cluster import AgglomerativeClustering

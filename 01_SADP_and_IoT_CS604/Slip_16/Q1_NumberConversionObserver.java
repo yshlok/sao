@@ -1,6 +1,5 @@
 import java.util.*;
 
-// Subject
 class NumberSubject {
     private List<NumberObserver> observers = new ArrayList<>();
     private int state;
@@ -25,13 +24,11 @@ class NumberSubject {
     }
 }
 
-// Abstract Observer
 abstract class NumberObserver {
     protected NumberSubject subject;
     public abstract void update();
 }
 
-// Concrete Observers
 class BinaryObserver extends NumberObserver {
     public BinaryObserver(NumberSubject subject) {
         this.subject = subject;

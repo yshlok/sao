@@ -1,9 +1,7 @@
-// Command Interface
 interface Command {
     void execute();
 }
 
-// Receivers
 class Light {
     public void on()  { System.out.println("Light is ON"); }
     public void off() { System.out.println("Light is OFF"); }
@@ -20,7 +18,6 @@ class Stereo {
     public void setVolume(int v) { System.out.println("Stereo volume set to " + v); }
 }
 
-// Concrete Commands
 class LightOnCommand implements Command {
     Light light;
     public LightOnCommand(Light light) { this.light = light; }
@@ -49,7 +46,6 @@ class StereoOnWithCDCommand implements Command {
     }
 }
 
-// Invoker
 class RemoteControl {
     public void pressButton(Command command) {
         command.execute();

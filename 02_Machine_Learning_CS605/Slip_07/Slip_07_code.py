@@ -1,10 +1,3 @@
-# %% [markdown]
-# # ML Slip 7 (CS-605-MJP)
-# - **Q.1:** Fit Simple Linear Regression model to `Salary_positions.csv` data. Predict salaries of Level 11 and Level 12 employees.
-# - **Q.2:** Implement Naive Bayes on weather forecast dataset.
-
-# %%
-# Q.1: Simple Linear Regression on Salary_positions.csv
 import os
 import pandas as pd
 import matplotlib.pyplot as plt
@@ -37,8 +30,6 @@ plt.title("Simple Linear Regression - Salary Positions")
 plt.legend()
 plt.show()
 
-# %%
-# Q.2: Naive Bayes on Weather Forecast Dataset
 from sklearn.preprocessing import LabelEncoder
 from sklearn.naive_bayes import CategoricalNB, GaussianNB
 
@@ -64,7 +55,6 @@ nb = GaussianNB()
 nb.fit(Xw, yw)
 print("Training Accuracy:", nb.score(Xw, yw))
 
-# Predict for: Sunny, Cool, High, True
 test_sample = pd.DataFrame([{
     "Outlook": encoders["Outlook"].transform(["Sunny"])[0],
     "Temperature": encoders["Temperature"].transform(["Cool"])[0],

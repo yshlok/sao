@@ -3,7 +3,6 @@ interface Command {
     void undo();
 }
 
-// Receiver
 class CeilingFan {
     public static final int HIGH = 3;
     public static final int MEDIUM = 2;
@@ -25,7 +24,6 @@ class CeilingFan {
     public int getSpeed() { return speed; }
 }
 
-// Base helper for fan speed commands so undo logic isn't duplicated
 abstract class CeilingFanCommand implements Command {
     protected CeilingFan ceilingFan;
     protected int prevSpeed;
@@ -70,7 +68,6 @@ class CeilingFanOffCommand extends CeilingFanCommand {
     }
 }
 
-// Invoker with Undo support
 class RemoteControlWithUndo {
     private Command lastCommand;
 
@@ -98,9 +95,9 @@ public class Q1_CeilingFanUndoCommand {
 
         remote.pressButton(fanMedium);
         remote.pressButton(fanOff);
-        remote.pressUndo(); // Restores MEDIUM
+        remote.pressUndo();
 
         remote.pressButton(fanHigh);
-        remote.pressUndo(); // Restores MEDIUM
+        remote.pressUndo();
     }
 }

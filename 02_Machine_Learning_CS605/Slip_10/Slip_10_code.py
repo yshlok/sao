@@ -1,10 +1,3 @@
-# %% [markdown]
-# # ML Slip 10 (CS-605-MJP)
-# - **Q.1:** Transform data with Principal Component Analysis (PCA) using Iris dataset.
-# - **Q.2:** Scatter Plot for Iris Dataset + convert categorical values into numeric.
-
-# %%
-# Q.1: PCA on Iris Dataset (4D -> 2D)
 import pandas as pd
 import matplotlib.pyplot as plt
 from sklearn.datasets import load_iris
@@ -29,8 +22,6 @@ plt.title("Iris Dataset after PCA (4D -> 2D)")
 plt.grid(True)
 plt.show()
 
-# %%
-# Q.2: Scatter Plot for Iris Dataset + Convert Categorical to Numeric
 from sklearn.preprocessing import LabelEncoder
 
 df_iris = pd.DataFrame(iris.data, columns=iris.feature_names)

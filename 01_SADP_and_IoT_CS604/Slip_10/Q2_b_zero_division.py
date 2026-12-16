@@ -1,4 +1,3 @@
-# Q.2 (b) Handle Divided by Zero Exception
 try:
     a = float(input("Enter numerator: "))
     b = float(input("Enter denominator: "))

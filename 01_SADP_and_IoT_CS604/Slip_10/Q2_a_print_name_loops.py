@@ -1,4 +1,3 @@
-# Q.2 (a) Print a name 'n' times using for and while loops
 name = input("Enter your name: ")
 n = int(input("Enter how many times to print: "))
 

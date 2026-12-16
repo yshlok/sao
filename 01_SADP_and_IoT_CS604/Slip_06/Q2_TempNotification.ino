@@ -1,11 +1,6 @@
-// Slip 6 & 17 - Q.2: Temperature Notification using Arduino (LM35 Sensor)
-// Connections:
-//   LM35 Pin 1 (VCC) -> 5V, Pin 2 (OUT) -> A0, Pin 3 (GND) -> GND
-//   LED / Buzzer -> Pin 13 (alerts when temp exceeds threshold)
-
 const int tempPin = A0;
 const int alertPin = 13;
-const float thresholdTemp = 30.0; // Alert above 30 C
+const float thresholdTemp = 30.0;
 
 void setup() {
   Serial.begin(9600);
@@ -16,7 +11,7 @@ void setup() {
 void loop() {
   int rawValue = analogRead(tempPin);
   float voltage = rawValue * (5.0 / 1024.0);
-  float tempC = voltage * 100.0; // LM35 gives 10mV per degree Celsius
+  float tempC = voltage * 100.0;
 
   Serial.print("Temperature: ");
   Serial.print(tempC);

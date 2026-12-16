@@ -1,7 +1,8 @@
-// Subsystem Classes
 class Amplifier {
     public void on() { System.out.println("Amplifier ON"); }
     public void off() { System.out.println("Amplifier OFF"); }
+    public void setDvd() { System.out.println("Amplifier setting DVD"); }
+    public void setSurroundSound() { System.out.println("Amplifier surround sound ON"); }
     public void setVolume(int level) { System.out.println("Amplifier volume set to " + level); }
 }
 
@@ -9,6 +10,7 @@ class DvdPlayer {
     public void on() { System.out.println("DVD Player ON"); }
     public void play(String movie) { System.out.println("Playing movie: " + movie); }
     public void stop() { System.out.println("DVD Player stopped"); }
+    public void eject() { System.out.println("DVD Player ejected disc"); }
     public void off() { System.out.println("DVD Player OFF"); }
 }
 
@@ -34,7 +36,6 @@ class PopcornPopper {
     public void off() { System.out.println("Popcorn Popper OFF"); }
 }
 
-// Facade Class: simplifies complex subsystem calls into simple methods
 class HomeTheaterFacade {
     private Amplifier amp;
     private DvdPlayer dvd;
@@ -54,7 +55,6 @@ class HomeTheaterFacade {
     }
 
     public void watchMovie(String movie) {
-        System.out.println("=== Get ready to watch a movie ===");
         popper.on();
         popper.pop();
         lights.dim(10);
@@ -62,19 +62,21 @@ class HomeTheaterFacade {
         projector.on();
         projector.wideScreenMode();
         amp.on();
+        amp.setDvd();
+        amp.setSurroundSound();
         amp.setVolume(5);
         dvd.on();
         dvd.play(movie);
     }
 
     public void endMovie() {
-        System.out.println("\n=== Shutting movie theater down ===");
         popper.off();
         lights.on();
         screen.up();
         projector.off();
         amp.off();
         dvd.stop();
+        dvd.eject();
         dvd.off();
     }
 }

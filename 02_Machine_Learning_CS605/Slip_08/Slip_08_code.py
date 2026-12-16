@@ -1,10 +1,3 @@
-# %% [markdown]
-# # ML Slip 8 (CS-605-MJP)
-# - **Q.1:** Categorize news text into one of 20 newsgroup categories using Multinomial Naive Bayes.
-# - **Q.2:** Implement Decision Tree whether or not to play Tennis.
-
-# %%
-# Q.1: Text Classification using Multinomial Naive Bayes (20 Newsgroups)
 from sklearn.feature_extraction.text import CountVectorizer
 from sklearn.naive_bayes import MultinomialNB
 from sklearn.metrics import accuracy_score
@@ -18,7 +11,7 @@ try:
     X_test_txt, y_test_txt = test_data.data, test_data.target
     target_names = train_data.target_names
 except Exception:
-    # Offline fallback if internet is unavailable in exam lab
+
     target_names = ["comp.graphics", "sci.med", "rec.sport.baseball", "sci.space"]
     X_train_txt = [
         "OpenGL 3D rendering GPU graphics card",
@@ -49,8 +42,6 @@ preds = mnb.predict(vec.transform(sample_news))
 for text, p in zip(sample_news, preds):
     print(f"Text: '{text}' -> Category: {target_names[p]}")
 
-# %%
-# Q.2: Decision Tree to Play Tennis or Not
 import pandas as pd
 from sklearn.preprocessing import LabelEncoder
 from sklearn.tree import DecisionTreeClassifier, export_text

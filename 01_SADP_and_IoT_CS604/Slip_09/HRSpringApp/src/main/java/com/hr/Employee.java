@@ -6,6 +6,15 @@ public class Employee {
     private String department;
     private double salary;
 
+    public Employee() {}
+
+    public Employee(int id, String name, String department, double salary) {
+        this.id = id;
+        this.name = name;
+        this.department = department;
+        this.salary = salary;
+    }
+
     public void setId(int id) { this.id = id; }
     public void setName(String name) { this.name = name; }
     public void setDepartment(String department) { this.department = department; }

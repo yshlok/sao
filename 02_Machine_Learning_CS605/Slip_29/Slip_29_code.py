@@ -1,10 +1,3 @@
-# %% [markdown]
-# # ML Slip 29 (CS-605-MJP)
-# - **Q.1:** Reduce Iris 4D data to 2D using PCA, train model, and predict new flower with given measurements.
-# - **Q.2:** K-Means clustering to classify employees into income groups (drop nulls, use Elbow method & Silhouette Score to find k).
-
-# %%
-# Q.1: PCA (4D -> 2D) on Iris, Train Model & Predict New Flower
 from sklearn.datasets import load_iris
 from sklearn.model_selection import train_test_split
 from sklearn.preprocessing import StandardScaler
@@ -23,14 +16,11 @@ X_train, X_test, y_train, y_test = train_test_split(X_pca, iris.target, test_siz
 clf = LogisticRegression().fit(X_train, y_train)
 print("Model Accuracy on 2D PCA Features:", accuracy_score(y_test, clf.predict(X_test)))
 
-# Predict new flower: transform with same scaler & pca
 new_flower = [[5.1, 3.5, 1.4, 0.2]]
 new_flower_2d = pca.transform(scaler.transform(new_flower))
 pred = clf.predict(new_flower_2d)[0]
 print(f"Predicted Flower for {new_flower[0]}: {iris.target_names[pred]}")
 
-# %%
-# Q.2: K-Means on Employees Income Groups (Drop Nulls, Elbow & Silhouette Score)
 import numpy as np
 import pandas as pd
 import matplotlib.pyplot as plt

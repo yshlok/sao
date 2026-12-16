@@ -1,10 +1,3 @@
-# %% [markdown]
-# # ML Slip 25 (CS-605-MJP)
-# - **Q.1:** Polynomial Regression for house price dataset.
-# - **Q.2:** Two-layered neural network with ReLU and Sigmoid activation function.
-
-# %%
-# Q.1: Polynomial Regression for House Price Dataset
 import numpy as np
 import pandas as pd
 import matplotlib.pyplot as plt
@@ -33,8 +26,6 @@ plt.title("Polynomial Regression - House Price")
 plt.legend()
 plt.show()
 
-# %%
-# Q.2: Two-Layered Neural Network with ReLU and Sigmoid Activation Functions
 from sklearn.datasets import make_classification
 from sklearn.model_selection import train_test_split
 from sklearn.preprocessing import StandardScaler

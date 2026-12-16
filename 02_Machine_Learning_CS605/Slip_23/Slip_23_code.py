@@ -1,10 +1,3 @@
-# %% [markdown]
-# # ML Slip 23 (CS-605-MJP)
-# - **Q.1:** Fit Simple Linear & Polynomial Linear Regression to `Salary_positions.csv`, compare accuracy, predict Level 11 & 12.
-# - **Q.2:** Find all null values from a dataset and remove them.
-
-# %%
-# Q.1: Simple vs Polynomial Linear Regression on Salary_positions.csv
 import os
 import pandas as pd
 import matplotlib.pyplot as plt
@@ -39,8 +32,6 @@ plt.plot(X, poly_reg.predict(X_poly), color="green", label="Polynomial")
 plt.legend()
 plt.show()
 
-# %%
-# Q.2: Find All Null Values from a Dataset and Remove Them
 import numpy as np
 
 df_nulls = pd.DataFrame({

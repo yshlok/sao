@@ -1,4 +1,3 @@
-// Strategy Interfaces
 interface FlyBehavior {
     void fly();
 }
@@ -7,7 +6,6 @@ interface QuackBehavior {
     void quack();
 }
 
-// Concrete Fly Behaviors
 class FlyWithWings implements FlyBehavior {
     public void fly() { System.out.println("I'm flying with wings!"); }
 }
@@ -20,7 +18,6 @@ class FlyRocketPowered implements FlyBehavior {
     public void fly() { System.out.println("I'm flying with a rocket!"); }
 }
 
-// Concrete Quack Behaviors
 class Quack implements QuackBehavior {
     public void quack() { System.out.println("Quack! Quack!"); }
 }
@@ -33,7 +30,6 @@ class MuteQuack implements QuackBehavior {
     public void quack() { System.out.println("<< Silence >>"); }
 }
 
-// Context class holding current behaviors
 abstract class Duck {
     protected FlyBehavior flyBehavior;
     protected QuackBehavior quackBehavior;
@@ -43,7 +39,6 @@ abstract class Duck {
     public void swim()         { System.out.println("All ducks float!"); }
     public abstract void display();
 
-    // Change behavior dynamically at runtime
     public void setFlyBehavior(FlyBehavior fb)     { this.flyBehavior = fb; }
     public void setQuackBehavior(QuackBehavior qb) { this.quackBehavior = qb; }
 }
@@ -53,7 +48,15 @@ class MallardDuck extends Duck {
         flyBehavior = new FlyWithWings();
         quackBehavior = new Quack();
     }
-    public void display() { System.out.println("I'm a real Mallard duck"); }
+    public void display() { System.out.println("I'm a Mallard duck"); }
+}
+
+class RubberDuck extends Duck {
+    public RubberDuck() {
+        flyBehavior = new FlyNoWay();
+        quackBehavior = new Squeak();
+    }
+    public void display() { System.out.println("I'm a Rubber duck"); }
 }
 
 class ModelDuck extends Duck {
@@ -61,7 +64,7 @@ class ModelDuck extends Duck {
         flyBehavior = new FlyNoWay();
         quackBehavior = new MuteQuack();
     }
-    public void display() { System.out.println("I'm a model duck"); }
+    public void display() { System.out.println("I'm a Model duck"); }
 }
 
 public class Q1_DuckStrategyPattern {
@@ -71,12 +74,14 @@ public class Q1_DuckStrategyPattern {
         mallard.performQuack();
         mallard.performFly();
 
-        System.out.println();
+        Duck rubber = new RubberDuck();
+        rubber.display();
+        rubber.performQuack();
+        rubber.performFly();
 
         Duck model = new ModelDuck();
         model.display();
         model.performFly();
-        // Dynamically switch flying behavior
         model.setFlyBehavior(new FlyRocketPowered());
         model.performFly();
     }

@@ -1,10 +1,3 @@
-# %% [markdown]
-# # ML Slip 24 (CS-605-MJP)
-# - **Q.1:** Decision Tree classifier model on Banknote Authentication UCI dataset.
-# - **Q.2:** Linear SVM using `UniversalBank.csv`.
-
-# %%
-# Q.1: Decision Tree Classifier on Banknote Authentication Dataset
 import os
 import pandas as pd
 from sklearn.model_selection import train_test_split
@@ -30,8 +23,6 @@ dt = DecisionTreeClassifier(random_state=42).fit(X_train, y_train)
 print("Banknote Decision Tree Accuracy:", accuracy_score(y_test, dt.predict(X_test)))
 print("Confusion Matrix:\n", confusion_matrix(y_test, dt.predict(X_test)))
 
-# %%
-# Q.2: Linear SVM using UniversalBank.csv
 from sklearn.preprocessing import StandardScaler
 from sklearn.svm import SVC
 

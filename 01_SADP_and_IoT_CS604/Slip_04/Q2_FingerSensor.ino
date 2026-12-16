@@ -1,9 +1,3 @@
-// Slip 4 & 15 - Q.2: Sense a finger when it is placed on the Arduino/sensor
-// Uses Capacitive Touch Sensor (TTP223) OR simple Touch/Wire pin on Pin 2
-// Connections:
-//   Touch Sensor VCC -> 5V, GND -> GND, SIG/OUT -> Digital Pin 2
-//   LED -> Pin 13
-
 const int touchPin = 2;
 const int ledPin = 13;
 

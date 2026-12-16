@@ -1,4 +1,3 @@
-# Q.2 (d) Read a file line by line and print the word count of each line
 filename = "sample.txt"
 
 with open(filename, "r") as file:

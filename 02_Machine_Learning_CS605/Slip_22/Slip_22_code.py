@@ -1,10 +1,3 @@
-# %% [markdown]
-# # ML Slip 22 (CS-605-MJP)
-# - **Q.1:** Simple Linear Regression for predicting house price.
-# - **Q.2:** Apriori algorithm on groceries dataset (`min_support = 0.25`).
-
-# %%
-# Q.1: Simple Linear Regression for House Price
 import pandas as pd
 import matplotlib.pyplot as plt
 from sklearn.linear_model import LinearRegression
@@ -23,8 +16,6 @@ plt.ylabel("Price")
 plt.title("Simple Linear Regression - House Price")
 plt.show()
 
-# %%
-# Q.2: Apriori Algorithm on Groceries Dataset (min_support = 0.25)
 import os
 from mlxtend.preprocessing import TransactionEncoder
 from mlxtend.frequent_patterns import apriori, association_rules

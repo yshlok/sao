@@ -1,4 +1,3 @@
-// Slip 13 - Q.2: Measure distance using Ultrasonic Sensor (HC-SR04) and blink LED
 const int trigPin = 9;
 const int echoPin = 10;
 const int ledPin = 13;

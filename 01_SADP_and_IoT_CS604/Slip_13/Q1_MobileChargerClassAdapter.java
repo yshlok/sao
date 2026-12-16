@@ -1,4 +1,3 @@
-// Volt class to measure volts
 class Volt {
     private int volts;
 
@@ -7,21 +6,18 @@ class Volt {
     public void setVolts(int volts) { this.volts = volts; }
 }
 
-// Adaptee class producing constant 120V
 class Socket {
     public Volt getVolt() {
         return new Volt(120);
     }
 }
 
-// Target Interface
 interface SocketAdapter {
     Volt get120Volt();
     Volt get12Volt();
     Volt get3Volt();
 }
 
-// Class Adapter: extends Socket (Adaptee) and implements SocketAdapter (Target)
 class SocketClassAdapterImpl extends Socket implements SocketAdapter {
     @Override
     public Volt get120Volt() {

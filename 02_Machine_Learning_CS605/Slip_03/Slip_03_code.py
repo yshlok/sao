@@ -1,10 +1,3 @@
-# %% [markdown]
-# # ML Slip 3 (CS-605-MJP)
-# - **Q.1:** Multiple Linear Regression for house price dataset (train/test split).
-# - **Q.2:** Logistic Regression on `crash.csv` (age, speed -> survived 1/0).
-
-# %%
-# Q.1: Multiple Linear Regression for House Price Dataset
 import os
 import pandas as pd
 from sklearn.model_selection import train_test_split
@@ -34,8 +27,6 @@ print("Intercept   :", model.intercept_)
 print("R2 Score    :", r2_score(y_test, y_pred))
 print("MSE         :", mean_squared_error(y_test, y_pred))
 
-# %%
-# Q.2: Logistic Regression on crash.csv (Age & Speed -> Survivability)
 from sklearn.linear_model import LogisticRegression
 from sklearn.metrics import accuracy_score, confusion_matrix
 

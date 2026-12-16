@@ -1,10 +1,3 @@
-# %% [markdown]
-# # ML Slip 15 (CS-605-MJP)
-# - **Q.1:** Create ANN and train on house price dataset to classify whether price is above average (1) or below average (0).
-# - **Q.2:** Multiple Linear Regression for house price dataset.
-
-# %%
-# Q.1: ANN Binary Classification (House Price Above vs Below Average)
 import os
 import numpy as np
 import pandas as pd
@@ -54,8 +47,6 @@ except Exception:
 
 print("ANN Classification Accuracy:", accuracy_score(y_test, y_pred))
 
-# %%
-# Q.2: Multiple Linear Regression for House Price Dataset
 from sklearn.linear_model import LinearRegression
 from sklearn.metrics import r2_score
 

@@ -1,4 +1,3 @@
-// Slip 14 - Q.2: Detect vibration of an object using Arduino
 const int vibrationPin = 2;
 const int ledPin = 13;
 

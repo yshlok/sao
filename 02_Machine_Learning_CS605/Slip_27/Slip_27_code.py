@@ -1,10 +1,3 @@
-# %% [markdown]
-# # ML Slip 27 (CS-605-MJP)
-# - **Q.1:** Multiple Linear Regression for house price dataset (train/test split & predict).
-# - **Q.2:** Fit Simple Linear & Polynomial Linear Regression to `Salary_positions.csv`, compare fit, predict Level 11 & 12.
-
-# %%
-# Q.1: Multiple Linear Regression for House Price Dataset
 import os
 import pandas as pd
 from sklearn.model_selection import train_test_split
@@ -22,8 +15,6 @@ mlr = LinearRegression().fit(X_train, y_train)
 print("Predictions:", mlr.predict(X_test))
 print("R2 Score   :", r2_score(y_test, mlr.predict(X_test)))
 
-# %%
-# Q.2: Simple vs Polynomial Linear Regression on Salary_positions.csv
 import matplotlib.pyplot as plt
 from sklearn.preprocessing import PolynomialFeatures
 

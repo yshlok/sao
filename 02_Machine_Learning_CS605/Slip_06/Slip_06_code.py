@@ -1,10 +1,3 @@
-# %% [markdown]
-# # ML Slip 6 (CS-605-MJP)
-# - **Q.1:** Polynomial Linear Regression for Boston Housing Dataset.
-# - **Q.2:** K-Means clustering to classify employees into income groups (drop missing/null values).
-
-# %%
-# Q.1: Polynomial Linear Regression for Boston Housing Dataset
 import os
 import numpy as np
 import pandas as pd
@@ -18,7 +11,7 @@ if os.path.exists("boston_houses.csv"):
     X = df_b[["RM"]].values
     y = df_b["Price"].values if "Price" in df_b.columns else df_b.iloc[:, -1].values
 else:
-    # Realistic sample RM vs Price (avoids deprecated load_boston)
+
     df_b = pd.DataFrame({
         "RM":    [4.5, 5.0, 5.5, 6.0, 6.3, 6.8, 7.2, 7.6, 8.0, 8.4],
         "Price": [14.0, 16.5, 20.0, 22.5, 24.8, 30.2, 35.5, 42.0, 48.0, 50.0]
@@ -42,8 +35,6 @@ plt.title("Polynomial Linear Regression - Boston Housing")
 plt.legend()
 plt.show()
 
-# %%
-# Q.2: K-Means Clustering for Employees Income Groups (with Null Removal)
 from sklearn.cluster import KMeans
 
 df_emp = pd.DataFrame({

@@ -1,8 +1,3 @@
-// Slip 3 & 14 - Q.2: Detect vibration of an object using Arduino
-// Connections:
-//   Vibration Sensor (SW-420): VCC -> 5V, GND -> GND, DO -> Digital Pin 2
-//   LED (+): Pin 13, (-): GND
-
 const int vibrationPin = 2;
 const int ledPin = 13;
 

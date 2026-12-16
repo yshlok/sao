@@ -1,6 +1,5 @@
 import java.util.*;
 
-// Adapter that adapts legacy Enumeration to modern Iterator interface
 class EnumerationIterator implements Iterator<Object> {
     private Enumeration<?> enumeration;
 
@@ -28,10 +27,8 @@ public class Q1_EnumerationAdapter {
     public static void main(String[] args) {
         Vector<String> items = new Vector<>(Arrays.asList("Java", "Python", "IoT", "DevOps"));
 
-        // Vector provides legacy Enumeration
         Enumeration<String> enumeration = items.elements();
 
-        // Adapt Enumeration into Iterator
         Iterator<Object> iterator = new EnumerationIterator(enumeration);
 
         System.out.println("Iterating Vector using EnumerationIterator Adapter:");

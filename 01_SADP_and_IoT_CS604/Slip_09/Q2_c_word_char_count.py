@@ -1,4 +1,3 @@
-# Q.2 (c) Word and character count of a given string
 text = input("Enter a string: ")
 
 words = text.split()

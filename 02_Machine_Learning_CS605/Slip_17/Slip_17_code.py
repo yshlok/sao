@@ -1,10 +1,3 @@
-# %% [markdown]
-# # ML Slip 17 (CS-605-MJP)
-# - **Q.1:** Implement Ensemble ML on Pima Indians Diabetes Database with Bagging (Random Forest), Boosting, Voting, and Stacking; compare results.
-# - **Q.2:** Multiple Linear Regression for house price dataset.
-
-# %%
-# Q.1: Ensemble Methods (Bagging/RF, Boosting, Voting, Stacking) on Diabetes Dataset
 import os
 import pandas as pd
 import matplotlib.pyplot as plt
@@ -22,7 +15,7 @@ if os.path.exists("diabetes.csv"):
     X = df.iloc[:, :-1]
     y = df.iloc[:, -1]
 else:
-    # Built-in diabetes features binarized as fallback if diabetes.csv is absent
+
     data = load_diabetes()
     X = data.data
     y = (data.target > data.target.mean()).astype(int)
@@ -32,22 +25,18 @@ scaler = StandardScaler()
 X_train_s = scaler.fit_transform(X_train)
 X_test_s = scaler.transform(X_test)
 
-# 1. Bagging (Random Forest)
 rf = RandomForestClassifier(n_estimators=50, random_state=42).fit(X_train_s, y_train)
 acc_rf = accuracy_score(y_test, rf.predict(X_test_s))
 
-# 2. Boosting (AdaBoost)
 boost = AdaBoostClassifier(n_estimators=50, random_state=42).fit(X_train_s, y_train)
 acc_boost = accuracy_score(y_test, boost.predict(X_test_s))
 
-# 3. Voting Classifier
 voting = VotingClassifier(
     estimators=[("lr", LogisticRegression()), ("dt", DecisionTreeClassifier()), ("svc", SVC(probability=True))],
     voting="soft"
 ).fit(X_train_s, y_train)
 acc_vote = accuracy_score(y_test, voting.predict(X_test_s))
 
-# 4. Stacking Classifier
 stacking = StackingClassifier(
     estimators=[("rf", RandomForestClassifier(n_estimators=20, random_state=42)), ("svc", SVC(probability=True))],
     final_estimator=LogisticRegression()
@@ -64,8 +53,6 @@ plt.title("Ensemble Methods Comparison (Diabetes Dataset)")
 plt.ylim(0, 1)
 plt.show()
 
-# %%
-# Q.2: Multiple Linear Regression for House Price Dataset
 from sklearn.linear_model import LinearRegression
 from sklearn.metrics import r2_score
 

@@ -1,7 +1,6 @@
 import java.util.Observable;
 import java.util.Observer;
 
-// Subject / Observable class
 @SuppressWarnings("deprecation")
 class WeatherData extends Observable {
     private float temperature;
@@ -12,7 +11,7 @@ class WeatherData extends Observable {
 
     public void mesurmentsChanged() {
         setChanged();
-        notifyObservers(); // Pull model: observers call getters
+        notifyObservers();
     }
 
     public void setMesurment(float temperature, float humidity, float pressure) {
@@ -27,7 +26,6 @@ class WeatherData extends Observable {
     public float getPressure()    { return pressure; }
 }
 
-// Observer Display
 @SuppressWarnings("deprecation")
 class CurrentConditionsDisplay implements Observer {
     private float temperature;

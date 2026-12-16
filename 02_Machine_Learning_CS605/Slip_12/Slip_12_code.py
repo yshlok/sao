@@ -1,10 +1,3 @@
-# %% [markdown]
-# # ML Slip 12 (CS-605-MJP)
-# - **Q.1:** K-Nearest Neighbors (KNN) ML algorithm on Iris dataset.
-# - **Q.2:** Fit Simple Linear & Polynomial Linear Regression to `Salary_positions.csv`. Compare accuracy and predict Level 11 & 12 salaries.
-
-# %%
-# Q.1: KNN on Iris Dataset
 from sklearn.datasets import load_iris
 from sklearn.model_selection import train_test_split
 from sklearn.neighbors import KNeighborsClassifier
@@ -17,8 +10,6 @@ knn = KNeighborsClassifier(n_neighbors=5).fit(X_train, y_train)
 print("KNN Accuracy on Iris:", accuracy_score(y_test, knn.predict(X_test)))
 print("Predicted flower for [5.9, 3.0, 5.1, 1.8]:", iris.target_names[knn.predict([[5.9, 3.0, 5.1, 1.8]])[0]])
 
-# %%
-# Q.2: Simple vs Polynomial Linear Regression on Salary_positions.csv
 import os
 import pandas as pd
 import matplotlib.pyplot as plt
@@ -37,11 +28,9 @@ else:
 X = df[["Level"]].values
 y = df["Salary"].values
 
-# Simple Linear Regression
 lin_reg = LinearRegression().fit(X, y)
 r2_lin = r2_score(y, lin_reg.predict(X))
 
-# Polynomial Linear Regression (degree 4)
 poly = PolynomialFeatures(degree=4)
 X_poly = poly.fit_transform(X)
 poly_reg = LinearRegression().fit(X_poly, y)

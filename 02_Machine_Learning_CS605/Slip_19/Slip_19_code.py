@@ -1,10 +1,3 @@
-# %% [markdown]
-# # ML Slip 19 (CS-605-MJP)
-# - **Q.1:** Fit Simple Linear & Polynomial Linear Regression models to `Salary_positions.csv`. Compare fit and predict Level 11 & 12 salaries.
-# - **Q.2:** Implement Naive Bayes on weather forecast dataset.
-
-# %%
-# Q.1: Simple vs Polynomial Linear Regression on Salary_positions.csv
 import os
 import pandas as pd
 import matplotlib.pyplot as plt
@@ -39,8 +32,6 @@ plt.plot(X, poly_reg.predict(X_poly), color="green", label="Polynomial")
 plt.legend()
 plt.show()
 
-# %%
-# Q.2: Naive Bayes on Weather Forecast Dataset
 from sklearn.preprocessing import LabelEncoder
 from sklearn.naive_bayes import GaussianNB
 

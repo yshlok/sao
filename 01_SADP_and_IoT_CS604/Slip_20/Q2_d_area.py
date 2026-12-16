@@ -1,4 +1,3 @@
-# Q.2 (d) Area of a given shape (rectangle, triangle and circle)
 import math
 
 shape = input("Enter shape (rectangle / triangle / circle): ").strip().lower()

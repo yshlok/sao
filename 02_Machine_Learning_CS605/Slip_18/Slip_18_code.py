@@ -1,10 +1,3 @@
-# %% [markdown]
-# # ML Slip 18 (CS-605-MJP)
-# - **Q.1:** Implement K-Means algorithm on a Diabetes dataset.
-# - **Q.2:** Implement Polynomial Linear Regression for `salary_positions` dataset.
-
-# %%
-# Q.1: K-Means Clustering on Diabetes Dataset
 import os
 import pandas as pd
 import matplotlib.pyplot as plt
@@ -29,8 +22,6 @@ plt.ylabel("Feature 3 (scaled)")
 plt.title("K-Means Clustering on Diabetes Dataset (K=2)")
 plt.show()
 
-# %%
-# Q.2: Polynomial Linear Regression on salary_positions dataset
 from sklearn.preprocessing import PolynomialFeatures
 from sklearn.linear_model import LinearRegression
 from sklearn.metrics import r2_score

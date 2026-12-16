@@ -1,6 +1,5 @@
 import java.io.*;
 
-// Decorator class that extends FilterInputStream to convert uppercase to lowercase
 class LowerCaseInputStream extends FilterInputStream {
     public LowerCaseInputStream(InputStream in) {
         super(in);

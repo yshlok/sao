@@ -1,10 +1,3 @@
-# %% [markdown]
-# # ML Slip 20 (CS-605-MJP)
-# - **Q.1:** Ridge & Lasso Regression on `boston_houses.csv` (`RM` & `Price`), train/test split, fit line with Ridge, predict for 5 rooms, compare.
-# - **Q.2:** Decision Tree whether or not to play Tennis.
-
-# %%
-# Q.1: Ridge & Lasso Regression on boston_houses.csv (RM and Price)
 import os
 import pandas as pd
 import matplotlib.pyplot as plt
@@ -34,8 +27,6 @@ plt.ylabel("Price")
 plt.legend()
 plt.show()
 
-# %%
-# Q.2: Decision Tree - Play Tennis
 from sklearn.preprocessing import LabelEncoder
 from sklearn.tree import DecisionTreeClassifier, export_text
 

@@ -1,10 +1,3 @@
-# %% [markdown]
-# # ML Slip 5 (CS-605-MJP)
-# - **Q.1:** Multiple Linear Regression for Fuel Consumption dataset.
-# - **Q.2:** K-Nearest Neighbors (KNN) ML algorithm on Iris dataset.
-
-# %%
-# Q.1: Multiple Linear Regression for Fuel Consumption Dataset
 import os
 import pandas as pd
 from sklearn.model_selection import train_test_split
@@ -33,8 +26,6 @@ print("Coefficients:", model.coef_)
 print("R2 Score    :", r2_score(y_test, y_pred))
 print("MSE         :", mean_squared_error(y_test, y_pred))
 
-# %%
-# Q.2: K-Nearest Neighbors (KNN) on Iris Dataset
 from sklearn.datasets import load_iris
 from sklearn.neighbors import KNeighborsClassifier
 from sklearn.metrics import accuracy_score, classification_report
@@ -49,6 +40,5 @@ y_pred = knn.predict(X_test)
 print("KNN Accuracy:", accuracy_score(y_test, y_pred))
 print("\nClassification Report:\n", classification_report(y_test, y_pred, target_names=iris.target_names))
 
-# Predict a new sample
 new_flower = [[5.1, 3.5, 1.4, 0.2]]
 print("Predicted Species for [5.1, 3.5, 1.4, 0.2]:", iris.target_names[knn.predict(new_flower)[0]])

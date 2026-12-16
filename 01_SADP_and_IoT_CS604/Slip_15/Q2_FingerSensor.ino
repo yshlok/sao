@@ -1,4 +1,3 @@
-// Slip 15 - Q.2: Sense a finger when placed on the Arduino/sensor (TTP223)
 const int touchPin = 2;
 const int ledPin = 13;
 

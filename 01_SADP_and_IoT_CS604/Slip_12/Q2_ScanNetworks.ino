@@ -1,4 +1,3 @@
-// Slip 12 - Q.2: Sense available Wi-Fi networks using Arduino (ESP8266 / ESP32)
 #include <ESP8266WiFi.h>
 
 void setup() {
@@ -6,25 +5,24 @@ void setup() {
   WiFi.mode(WIFI_STA);
   WiFi.disconnect();
   delay(100);
-  Serial.println("Wi-Fi Scanner Ready!");
+  Serial.println("Starting Wi-Fi scan...");
 }
 
 void loop() {
-  Serial.println("\nScanning for available Wi-Fi networks...");
   int n = WiFi.scanNetworks();
-
   if (n == 0) {
     Serial.println("No networks found.");
   } else {
     Serial.print(n);
     Serial.println(" networks found:");
-    for (int i = 0; i < n; i++) {
+    for (int i = 0; i < n; ++i) {
       Serial.print(i + 1);
       Serial.print(": ");
       Serial.print(WiFi.SSID(i));
       Serial.print(" (");
       Serial.print(WiFi.RSSI(i));
-      Serial.println(" dBm)");
+      Serial.print(" dBm)");
+      Serial.println((WiFi.encryptionType(i) == ENC_TYPE_NONE) ? " [Open]" : " [Encrypted]");
       delay(10);
     }
   }

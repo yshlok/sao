@@ -1,10 +1,3 @@
-# %% [markdown]
-# # ML Slip 11 (CS-605-MJP)
-# - **Q.1:** Polynomial Regression for Boston Housing Dataset.
-# - **Q.2:** Decision Tree Classifier on Banknote Authentication UCI dataset.
-
-# %%
-# Q.1: Polynomial Regression for Boston Housing Dataset
 import os
 import numpy as np
 import pandas as pd
@@ -39,8 +32,6 @@ plt.title("Polynomial Regression - Boston Housing")
 plt.legend()
 plt.show()
 
-# %%
-# Q.2: Decision Tree Classifier on Banknote Authentication Dataset
 from sklearn.model_selection import train_test_split
 from sklearn.tree import DecisionTreeClassifier
 from sklearn.metrics import accuracy_score, confusion_matrix

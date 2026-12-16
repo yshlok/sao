@@ -68,7 +68,7 @@ class GumballMachine {
     private State hasQuarterState;
     private State soldState;
 
-    private State state; // Instance variable holding current state
+    private State state;
     private int count;
 
     public GumballMachine(int numberGumballs) {
@@ -117,12 +117,12 @@ public class Q1_GumballStatePattern {
 
         gm.insertQuarter();
         gm.ejectQuarter();
-        gm.turnCrank(); // No quarter
+        gm.turnCrank();
 
         gm.insertQuarter();
         gm.turnCrank();
         System.out.println(gm);
 
-        gm.insertQuarter(); // Sold out
+        gm.insertQuarter();
     }
 }

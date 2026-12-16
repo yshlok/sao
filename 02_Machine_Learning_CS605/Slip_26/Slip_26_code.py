@@ -1,10 +1,3 @@
-# %% [markdown]
-# # ML Slip 26 (CS-605-MJP)
-# - **Q.1:** Create KNN model on Indian diabetes database, predict diabetic (1) or not (0), and find optimal K.
-# - **Q.2:** Apriori algorithm on groceries dataset (`min_support = 0.25`).
-
-# %%
-# Q.1: KNN on Indian Diabetes Dataset & Find Optimal Value of K
 import os
 import pandas as pd
 import matplotlib.pyplot as plt
@@ -48,8 +41,6 @@ plt.title("Finding Optimal K in KNN")
 plt.grid(True)
 plt.show()
 
-# %%
-# Q.2: Apriori Algorithm on Groceries Dataset (min_support = 0.25)
 from mlxtend.preprocessing import TransactionEncoder
 from mlxtend.frequent_patterns import apriori, association_rules
 

@@ -1,10 +1,3 @@
-# %% [markdown]
-# # ML Slip 4 (CS-605-MJP)
-# - **Q.1:** Implement K-Means algorithm on `mall_customers` dataset.
-# - **Q.2:** Implement Simple Linear Regression for predicting house price.
-
-# %%
-# Q.1: K-Means Clustering on Mall Customers Dataset
 import os
 import pandas as pd
 import matplotlib.pyplot as plt
@@ -22,7 +15,6 @@ else:
 
 X_mall = df_mall.iloc[:, -2:].values
 
-# Elbow method
 wcss = []
 for k in range(1, 8):
     km = KMeans(n_clusters=k, random_state=42, n_init=10)
@@ -35,7 +27,6 @@ plt.xlabel("Number of clusters (K)")
 plt.ylabel("WCSS")
 plt.show()
 
-# Fit K-Means with K=5 (or min(5, len))
 k_opt = min(5, len(X_mall))
 kmeans = KMeans(n_clusters=k_opt, random_state=42, n_init=10)
 labels = kmeans.fit_predict(X_mall)
@@ -48,8 +39,6 @@ plt.title("Mall Customers K-Means Clusters")
 plt.legend()
 plt.show()
 
-# %%
-# Q.2: Simple Linear Regression for Predicting House Price
 from sklearn.linear_model import LinearRegression
 from sklearn.model_selection import train_test_split
 from sklearn.metrics import r2_score
