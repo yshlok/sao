@@ -1,3 +1,0 @@
-Q1: 2-layer NN (ReLU hidden layer + Sigmoid output layer) on XOR binary data.
-Q2: Simple Linear Regression on Boston Housing (RM -> Price).
-Viva: ReLU = max(0,x) avoids vanishing gradient; Sigmoid squashes output between 0 and 1.

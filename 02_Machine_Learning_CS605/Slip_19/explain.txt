@@ -1,3 +1,0 @@
-Q1: Simple vs Polynomial Linear Regression on Salary_positions.csv, predict Level 11 & 12.
-Q2: Naive Bayes on Weather Forecast dataset.
-Viva: Polynomial Regression fits non-linear curve; GaussianNB assumes Gaussian distribution.

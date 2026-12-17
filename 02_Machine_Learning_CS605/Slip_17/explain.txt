@@ -1,3 +1,0 @@
-Q1: Ensemble methods on diabetes.csv: Random Forest (Bagging), AdaBoost (Boosting), Voting, Stacking.
-Q2: Multiple Linear Regression on house data.
-Viva: Bagging trains models in parallel to cut variance; Boosting trains sequentially fixing previous errors.

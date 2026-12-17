@@ -1,3 +1,0 @@
-Q1: SimpleRNN on Google_Stock_Price_Train.csv (60-day window) to predict next day Increasing/Decreasing trend.
-Q2: Simple Linear Regression on house_price.csv.
-Viva: RNN handles sequential/time-series data by remembering previous time steps; MinMaxScaler scales 0..1.

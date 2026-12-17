@@ -1,3 +1,0 @@
-Q1: PCA reduces Iris 4D->2D, trains SVM and predicts new flower.
-Q2: K-Means on employees.csv using both Elbow method and Silhouette Score to pick K.
-Viva: Silhouette score ranges -1 to +1; closer to +1 means well-separated clusters.

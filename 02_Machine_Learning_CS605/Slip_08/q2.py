@@ -15,12 +15,12 @@ le = LabelEncoder()
 for c in df.columns:
     df[c] = le.fit_transform(df[c])
 
-x = df.drop('Play', axis=1)
+x = df.drop('Play', axis=1).values
 y = df['Play']
 
 dt = DecisionTreeClassifier(criterion='entropy', random_state=0)
 dt.fit(x, y)
 print("pred:", dt.predict([[2, 1, 1, 1]])[0])
 
-plot_tree(dt, feature_names=x.columns, class_names=['No','Yes'], filled=True)
+plot_tree(dt, feature_names=['Outlook','Temp','Humidity','Wind'], class_names=['No','Yes'], filled=True)
 plt.show()

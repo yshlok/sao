@@ -1,3 +1,0 @@
-Q1: Multiple Linear Regression on house price data with train/test split.
-Q2: Linear SVM on UniversalBank.csv (scaled) predicting Personal Loan.
-Viva: Linear SVM finds the maximum-margin hyperplane separating two classes.

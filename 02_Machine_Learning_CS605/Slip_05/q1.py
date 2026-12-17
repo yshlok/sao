@@ -4,7 +4,7 @@ from sklearn.linear_model import LinearRegression
 from sklearn.metrics import mean_squared_error, r2_score
 
 df = pd.read_csv("FuelConsumption.csv")
-x = df[['ENGINESIZE', 'CYLINDERS', 'FUELCONSUMPTION_COMB']]
+x = df[['ENGINESIZE', 'CYLINDERS', 'FUELCONSUMPTION_COMB']].values
 y = df['CO2EMISSIONS']
 
 xtr, xte, ytr, yte = train_test_split(x, y, test_size=0.2, random_state=42)

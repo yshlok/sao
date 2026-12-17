@@ -16,7 +16,7 @@ le = LabelEncoder()
 for c in df.columns:
     df[c] = le.fit_transform(df[c])
 
-x = df.drop('Play', axis=1)
+x = df.drop('Play', axis=1).values
 y = df['Play']
 xtr, xte, ytr, yte = train_test_split(x, y, test_size=0.2, random_state=42)
 

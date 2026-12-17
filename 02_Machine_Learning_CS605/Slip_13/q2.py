@@ -8,7 +8,7 @@ df = pd.read_csv("house_price.csv")
 print(df.isnull().sum())
 df = df.dropna()
 
-x = df[['Area']]
+x = df[['Area']].values
 y = df['Price']
 xtr, xte, ytr, yte = train_test_split(x, y, test_size=0.2, random_state=42)
 

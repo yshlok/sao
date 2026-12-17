@@ -4,7 +4,7 @@ from sklearn.linear_model import LinearRegression
 from sklearn.metrics import r2_score
 
 df = pd.read_csv("house_price.csv").dropna()
-x = df[['Area']]
+x = df[['Area']].values
 y = df['Price']
 
 poly = PolynomialFeatures(degree=3)

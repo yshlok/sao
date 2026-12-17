@@ -3,7 +3,7 @@ import matplotlib.pyplot as plt
 from sklearn.linear_model import LinearRegression
 
 df = pd.read_csv("Salary_positions.csv")
-x = df[['Level']]
+x = df[['Level']].values
 y = df['Salary']
 
 m = LinearRegression()

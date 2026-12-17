@@ -5,7 +5,7 @@ from sklearn.linear_model import Ridge, Lasso
 from sklearn.metrics import r2_score, mean_squared_error
 
 df = pd.read_csv("boston_houses.csv")
-x = df[['RM']]
+x = df[['RM']].values
 y = df['Price']
 
 xtr, xte, ytr, yte = train_test_split(x, y, test_size=0.2, random_state=42)

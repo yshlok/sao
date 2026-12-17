@@ -1,3 +1,0 @@
-Q1: Load house_price.csv, check nulls with isnull().sum(), dropna(), fit Simple Linear Regression on Area -> Price.
-Q2: Agglomerative hierarchical clustering on Wholesale customers data.csv, plot dendrogram, show Region vs Cluster.
-Viva: dropna() removes missing rows; Agglomerative is bottom-up clustering using Ward linkage.

@@ -10,7 +10,7 @@ data = {
     'Price': [200000, 240000, 300000, 360000, 400000, 440000, 500000, 560000, 600000, 700000]
 }
 df = pd.DataFrame(data)
-x = df[['Area', 'Bedrooms', 'Bathrooms']]
+x = df[['Area', 'Bedrooms', 'Bathrooms']].values
 y = df['Price']
 
 xtr, xte, ytr, yte = train_test_split(x, y, test_size=0.2, random_state=42)

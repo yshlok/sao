@@ -1,3 +1,0 @@
-Q1: Multiple Linear Regression on FuelConsumption.csv predicting CO2EMISSIONS.
-Q2: KNN (k=5) classification on Iris dataset.
-Viva: KNN classifies by majority vote of K nearest points using Euclidean distance.

@@ -4,7 +4,7 @@ from sklearn.linear_model import LogisticRegression
 from sklearn.metrics import accuracy_score, confusion_matrix
 
 df = pd.read_csv("crash.csv").dropna()
-x = df[['Age', 'Speed']]
+x = df[['Age', 'Speed']].values
 y = df['Survived']
 
 xtr, xte, ytr, yte = train_test_split(x, y, test_size=0.2, random_state=42)

@@ -1,3 +1,0 @@
-Q1: Simple Linear Regression on Salary_positions.csv, predict Level 11 and 12.
-Q2: Gaussian Naive Bayes on Weather Forecast dataset (Play Yes/No).
-Viva: Naive Bayes applies Bayes theorem assuming features are independent.

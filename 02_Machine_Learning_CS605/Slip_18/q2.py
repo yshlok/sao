@@ -4,7 +4,7 @@ from sklearn.linear_model import LinearRegression
 from sklearn.preprocessing import PolynomialFeatures
 
 df = pd.read_csv("Salary_positions.csv")
-x = df[['Level']]
+x = df[['Level']].values
 y = df['Salary']
 
 poly = PolynomialFeatures(degree=4)

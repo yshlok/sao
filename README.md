@@ -7,9 +7,8 @@
 ## 1. Quick Jupyter Notebook & Lab Survival Tips
 1. Open **Anaconda Navigator -> Jupyter Notebook** (or run `jupyter notebook` in Anaconda Prompt).
 2. Inside each `Slip_XX/` folder you have:
-   - `q1.ipynb` & `q2.ipynb` (open directly in Jupyter and press **`Shift + Enter`** to run)
-   - `q1.py` & `q2.py` (plain Python, zero comments)
-   - `explain.txt` (quick summary + viva points for that slip)
+   - `q1.py` & `q2.py` (plain copy-pasteable Python code with zero comments — copy straight into Jupyter Notebook cells and press **`Shift + Enter`**)
+   - `README.txt` (displays automatically inside each slip folder on GitHub with a short 3–4 line explanation of Q1 and Q2)
 3. **If `mlxtend` is missing (Slips 1, 22, 26):** Run `!pip install mlxtend` inside the first Jupyter cell.
 4. **Always check the CSV file given in the exam lab!**
    - Run `df = pd.read_csv("filename.csv"); print(df.head()); print(df.columns)` in a quick cell first.

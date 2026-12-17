@@ -1,3 +1,0 @@
-Q1: Polynomial Regression (degree 2) on Boston Housing (RM -> Price).
-Q2: K-Means on employees.csv Income after dropna(), plot Elbow and clusters.
-Viva: PolynomialFeatures adds x^2 term so LinearRegression can fit curved data.
