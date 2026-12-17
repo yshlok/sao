@@ -1,0 +1,3 @@
+Q1: Multinomial Naive Bayes text classification on 20 Newsgroups using CountVectorizer.
+Q2: Decision Tree (entropy) on Play Tennis dataset + plot_tree.
+Viva: CountVectorizer converts text to word-count matrix; Decision Tree splits using Information Gain/Entropy.

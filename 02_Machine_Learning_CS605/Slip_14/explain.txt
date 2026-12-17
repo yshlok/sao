@@ -1,0 +1,3 @@
+Q1: CNN on MNIST digits (Conv2D + MaxPooling + Flatten + Dense), evaluate and predict test digit.
+Q2: Create own DataFrame with np.nan, count nulls with isnull().sum(), remove with dropna().
+Viva: CNN extracts spatial image features via filters/pooling; softmax outputs 10 digit probabilities.

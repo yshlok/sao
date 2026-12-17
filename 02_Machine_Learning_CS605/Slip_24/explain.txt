@@ -1,0 +1,3 @@
+Q1: Decision Tree on Banknote Authentication dataset.
+Q2: Linear SVM on UniversalBank.csv.
+Viva: Decision Tree uses Entropy/Gini; SVM requires StandardScaler before fitting.

@@ -1,0 +1,3 @@
+Q1: Polynomial Regression (deg 3) on house_price.csv.
+Q2: 2-layer NN with ReLU and Sigmoid activation.
+Viva: Higher degree polynomial fits curves; ReLU is hidden activation and Sigmoid is output.

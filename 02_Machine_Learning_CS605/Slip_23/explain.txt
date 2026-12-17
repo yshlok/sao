@@ -1,0 +1,3 @@
+Q1: Simple vs Polynomial Linear Regression on Salary_positions.csv, predict Level 11 & 12.
+Q2: Find null values in dataset using isnull().sum() and remove with dropna().
+Viva: R2 near 1.0 means better fit; dropna() removes any row containing NaN.

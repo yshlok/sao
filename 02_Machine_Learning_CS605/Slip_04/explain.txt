@@ -1,0 +1,3 @@
+Q1: K-Means clustering on Mall_Customers.csv (Income vs Spending Score), Elbow plot + 5 clusters.
+Q2: Simple Linear Regression on house_price.csv (Area -> Price).
+Viva: K-Means is unsupervised clustering; Elbow method finds K where WCSS drop bends.

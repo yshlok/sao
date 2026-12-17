@@ -1,0 +1,3 @@
+Q1: KNN classifier (k=5) on Iris dataset.
+Q2: Compare Simple Linear vs Polynomial (deg 4) Regression on Salary_positions.csv, predict Level 11 & 12.
+Viva: Salary grows exponentially with Level, so Polynomial R2 (~0.99) beats Simple Linear R2 (~0.67).

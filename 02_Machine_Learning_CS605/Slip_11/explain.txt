@@ -1,0 +1,3 @@
+Q1: Polynomial Regression on Boston Housing dataset.
+Q2: Decision Tree classifier on Banknote Authentication UCI dataset (data_banknote_authentication.txt).
+Viva: Decision Tree classifies genuine (0) vs forged (1) using variance, skewness, curtosis, entropy.

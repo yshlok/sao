@@ -1,0 +1,3 @@
+Q1: Simple Linear Regression on house_price.csv.
+Q2: Apriori on groceries.csv (min_support=0.25).
+Viva: Support(A->B) = P(A and B); Confidence(A->B) = P(B|A).

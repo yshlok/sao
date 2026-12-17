@@ -1,0 +1,3 @@
+Q1: Multiple Linear Regression on house_price.csv.
+Q2: Simple vs Polynomial Regression on Salary_positions.csv, predict Level 11 & 12.
+Viva: Multiple regression uses 2+ input features; Polynomial transforms 1 feature into powers.

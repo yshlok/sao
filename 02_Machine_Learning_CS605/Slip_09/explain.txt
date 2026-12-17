@@ -1,0 +1,3 @@
+Q1: Ridge & Lasso Regression on boston_houses.csv (RM -> Price), predict 5 rooms, compare R2/MSE.
+Q2: Linear SVM on UniversalBank.csv (scaled with StandardScaler) predicting Personal Loan.
+Viva: Ridge uses L2 penalty (shrinks weights); Lasso uses L1 penalty (can make weights exact 0).

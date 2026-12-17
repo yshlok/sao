@@ -1,0 +1,3 @@
+Q1: Apriori on groceries.csv (min_support=0.25) using TransactionEncoder + apriori + association_rules.
+Q2: Load Iris, encode species string to numbers using LabelEncoder, plot scatter plot.
+Viva: Support = how frequent itemset is; Confidence = rule strength; LabelEncoder converts text labels to 0,1,2.
