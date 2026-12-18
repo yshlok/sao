@@ -5,12 +5,12 @@
 ## Q.1) Push simple project to Bitbucket, create new branch, merge into `main`, display chronological commits `[13 M]`
 
 ### Step-by-Step Instructions (Bitbucket + Windows 10)
-1. **Create Repository on Bitbucket:**
-   - Open **`bitbucket.org`** and sign in.
+1. **Create Workspace & Repository on Bitbucket:**
+   - Open **`bitbucket.org`** and sign in. If it shows "Welcome to Bitbucket Cloud", click **Create a workspace** first.
    - Click **Create** (top blue `+` button) -> **Repository**.
-   - Select Project (or create one), enter Repository name (e.g. `bb-demo`), keep Private/Public as desired, **Include a README: Yes** -> click **Create repository**.
-   - Click **Clone** (top right) -> copy the HTTPS URL (`https://bitbucket.org/<USERNAME>/bb-demo.git`).
-2. **Clone locally (if asked for password, use your Bitbucket App Password / API Token!):**
+   - Select Project (or create one), enter Repository name (e.g. `bb-demo`), **Include a README: Yes** -> click **Create repository**.
+   - Click **Clone** (top right) -> copy the HTTPS URL (`https://bitbucket.org/<WORKSPACE>/bb-demo.git`).
+2. **Clone locally (when asked for password, use your Atlassian API Token with Bitbucket read+write scopes from `id.atlassian.com/manage-profile/security/api-tokens`!):**
    ```powershell
    git clone https://bitbucket.org/<USERNAME>/bb-demo.git
    cd bb-demo

@@ -2,12 +2,18 @@
 
 Every Bitbucket slip uses the **same core flow**, with tiny slip-specific extras noted below!
 
-> **CRITICAL Before Exam:** Bitbucket HTTPS `git clone` / `git push` does **NOT** accept your Atlassian login password! Create an **App Password / API Token** first: Bitbucket gear/profile icon -> **Personal settings > App passwords > Create app password** (check `Repositories: Read, Write`). Save it!
+> **CRITICAL Before Exam (Updated 2026 Bitbucket Flow):**
+> 1. **Create a Workspace first:** On Bitbucket's welcome screen, click the blue **Create a workspace** button (otherwise you won't see the Create Repository button!).
+> 2. **Create an API Token (App Passwords are retired):**
+>    - Go to **`https://id.atlassian.com/manage-profile/security/api-tokens`** (or click the **Atlassian account** link in Bitbucket **Account settings** -> **Security** tab -> **Create and manage API tokens**).
+>    - Click **Create API token with scopes** -> enter a name & expiry -> select **Bitbucket** -> **Next**.
+>    - Check **`read:repository:bitbucket`** AND **`write:repository:bitbucket`** -> **Create token** -> copy & save it!
+>    - When `git clone` / `git push` asks for username & password, enter your **Bitbucket username** (e.g. `yadavshlok37`) and paste that **API token** as the password.
 
 ---
 
 ## Step 1: Create Repository on Bitbucket & Clone
-1. Open **`bitbucket.org`** -> click **Create** (top blue button) -> **Repository**.
+1. Inside your Workspace on **`bitbucket.org`** -> click **Create** (top blue `+` button) -> **Repository**.
 2. Enter Repository name (e.g., `bb-demo`), **Include a README: Yes** -> click **Create repository**.
 3. Click **Clone** (top right) -> copy HTTPS URL (`https://bitbucket.org/<USERNAME>/bb-demo.git`).
 4. In PowerShell:
