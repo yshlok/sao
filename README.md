@@ -61,6 +61,15 @@ Even though all 25 slips look long, **there are only 7 workflows**. Practice eac
 ## 4. Quick Command Reference
 
 ### Git (Local + Remote)
+
+**Step 0 — Run ONCE on a fresh/shared lab PC (before your first `git commit`):**
+```powershell
+git config --global user.name "Your Name"
+git config --global user.email "your_email@gmail.com"
+git config --global init.defaultBranch main
+```
+*(If `git push` says permission denied to some previous student's account: open Windows **Start -> Credential Manager -> Windows Credentials** and remove old `git:https://...` entries.)*
+
 ```powershell
 git init
 git status

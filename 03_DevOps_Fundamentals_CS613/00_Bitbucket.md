@@ -3,12 +3,18 @@
 Every Bitbucket slip uses the **same core flow**, with tiny slip-specific extras noted below!
 
 > **CRITICAL Before Exam (Updated 2026 Bitbucket Flow):**
-> 1. **Create a Workspace first:** On Bitbucket's welcome screen, click the blue **Create a workspace** button (otherwise you won't see the Create Repository button!).
-> 2. **Create an API Token (App Passwords are retired):**
+> 1. **On a fresh lab PC**, set your Git name & email once before any `git commit`:
+>    ```powershell
+>    git config --global user.name "Your Name"
+>    git config --global user.email "your_email@gmail.com"
+>    ```
+> 2. **Create a Workspace first:** On Bitbucket's welcome screen, click the blue **Create a workspace** button (otherwise you won't see the Create Repository button!).
+> 3. **Create an API Token (App Passwords are retired):**
 >    - Go to **`https://id.atlassian.com/manage-profile/security/api-tokens`** (or click the **Atlassian account** link in Bitbucket **Account settings** -> **Security** tab -> **Create and manage API tokens**).
 >    - Click **Create API token with scopes** -> enter a name & expiry -> select **Bitbucket** -> **Next**.
 >    - Check **`read:repository:bitbucket`** AND **`write:repository:bitbucket`** -> **Create token** -> copy & save it!
 >    - When `git clone` / `git push` asks for username & password, enter your **Bitbucket username** (e.g. `yadavshlok37`) and paste that **API token** as the password.
+>    *(If `git push` fails with an old student's account on a shared lab PC: open Windows **Credential Manager -> Windows Credentials** and remove old `git:https://bitbucket.org` entries.)*
 
 ---
 

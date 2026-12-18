@@ -2,7 +2,14 @@
 
 All 3 GitLab slips follow the **exact same single process**!
 
-> **Before Exam:** Sign in to **`gitlab.com`**. If `git push` asks for credentials, create a Personal Access Token: User avatar -> **Edit profile > Access Tokens > Add new token** -> check `read_repository` and `write_repository`.
+> **Before Exam:**
+> 1. Sign in to **`gitlab.com`**. If `git push` asks for credentials, create a Personal Access Token: User avatar -> **Edit profile > Access Tokens > Add new token** -> check `read_repository` and `write_repository`.
+> 2. **On a fresh lab PC**, set your Git name & email once before committing:
+>    ```powershell
+>    git config --global user.name "Your Name"
+>    git config --global user.email "your_email@gmail.com"
+>    ```
+>    *(If `git push` fails due to a previous student's saved login: open Windows **Credential Manager -> Windows Credentials** and remove old `git:https://gitlab.com` entries.)*
 
 ---
 

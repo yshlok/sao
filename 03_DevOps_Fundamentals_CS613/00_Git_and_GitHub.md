@@ -4,6 +4,16 @@ All Git & GitHub slips share **2 simple workflows**: Local Git commands + GitHub
 
 ---
 
+## Step 0: Run ONCE on a Fresh Lab PC (Required Before `git commit`)
+```powershell
+git config --global user.name "Your Name"
+git config --global user.email "your_email@gmail.com"
+git config --global init.defaultBranch main
+```
+*(If `git push` shows another student's username error: open Windows **Start -> Credential Manager -> Windows Credentials** and delete old `git:https://github.com` entries.)*
+
+---
+
 ## Part A: Local Git Basics (Covers Slips 01, 04, 15)
 1. Create a folder & sample file:
    ```powershell
