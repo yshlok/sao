@@ -42,19 +42,19 @@
 
 ## Q.2) Create a simple Java project using Maven, add dependencies, configure `pom.xml`, and compile `[13 M]`
 
-### Step-by-Step Instructions (Windows 10)
+### Step-by-Step Instructions (Windows 10 PowerShell — Creates Everything on Desktop)
 1. **Verify Maven and Java are installed:**
    ```powershell
    mvn -version
    ```
-2. **Create a Maven project (Method A — command, OR Method B — copy `Sample_Projects\MavenDemo`):**
+2. **Create `Desktop\MavenDemo` with `pom.xml`, `App.java`, and `AppTest.java` (paste all in PowerShell):**
    ```powershell
-   mvn archetype:generate -DgroupId=com.demo -DartifactId=MavenDemo -DarchetypeArtifactId=maven-archetype-quickstart -DinteractiveMode=false
+   cd $HOME\Desktop
+   mkdir MavenDemo\src\main\java\com\demo
+   mkdir MavenDemo\src\test\java\com\demo
    cd MavenDemo
-   ```
-   *(If the lab PC has no internet for `archetype:generate`, just create the folders manually: `MavenDemo\src\main\java\com\demo\App.java` and `MavenDemo\pom.xml`, or copy from `Sample_Projects\MavenDemo`.)*
-3. **Open `pom.xml` in VS Code / Notepad and check `<dependencies>`:**
-   ```xml
+
+   @"
    <project xmlns="http://maven.apache.org/POM/4.0.0"
             xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
             xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/POM/4.0.0/xsd/maven-4.0.0.xsd">
@@ -80,9 +80,9 @@
            </dependency>
        </dependencies>
    </project>
-   ```
-4. **Edit `src\main\java\com\demo\App.java` to use the added dependency:**
-   ```java
+   "@ | Set-Content -Encoding Ascii pom.xml
+
+   @"
    package com.demo;
    import org.apache.commons.lang3.StringUtils;
 
@@ -92,12 +92,14 @@
            System.out.println("Reversed: " + StringUtils.reverse(text));
        }
    }
+   "@ | Set-Content -Encoding Ascii src\main\java\com\demo\App.java
    ```
-5. **Compile the project using Maven:**
+   *(Optional: type `code .` to view the project in VS Code. If JDK 8 is installed, change `17` to `1.8` in `pom.xml`.)*
+3. **Compile the project using Maven:**
    ```powershell
    mvn compile
    ```
-6. **Optional (run the compiled main class):**
+4. **Optional (run the compiled main class):**
    ```powershell
    mvn exec:java -Dexec.mainClass="com.demo.App"
    ```

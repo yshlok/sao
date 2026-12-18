@@ -1,25 +1,27 @@
 # Master Maven Guide (Covers Slips 01, 04, 09, 16, 22)
 
-One single Maven project covers **all 5 Maven slips**:
+One single copy-paste process covers **all 5 Maven slips** (no Eclipse or extra IDE needed — just **PowerShell**, and optionally `code .` to view in VS Code):
 - **Slips 01, 16, 22:** Create Java project using Maven, add dependencies, configure `pom.xml`, and `mvn compile`.
 - **Slip 04:** Configure Maven to compile code, run tests, and generate JAR artifact.
 - **Slip 09:** Explain how to set up and manage dependencies in Maven (`pom.xml`, compile, test, JAR).
 
 ---
 
-## Step 1: Verify Maven & Create Project
+## Step 1: Open PowerShell & Check Maven
 ```powershell
 mvn -version
 ```
-Copy **`Sample_Projects\MavenDemo`** to your working folder (or generate via command if internet works):
-```powershell
-mvn archetype:generate -DgroupId=com.demo -DartifactId=MavenDemo -DarchetypeArtifactId=maven-archetype-quickstart -DinteractiveMode=false
-cd MavenDemo
-```
 
-## Step 2: Configure `pom.xml` & Dependencies
-Open `pom.xml` and make sure `<dependencies>` includes `commons-lang3` and `junit`:
-```xml
+## Step 2: Create Project Folder & All 3 Files on Desktop (One Paste!)
+Paste this in PowerShell — it creates `Desktop\MavenDemo` with the exact Maven folder structure (`pom.xml`, `App.java`, `AppTest.java`) automatically:
+
+```powershell
+cd $HOME\Desktop
+mkdir MavenDemo\src\main\java\com\demo
+mkdir MavenDemo\src\test\java\com\demo
+cd MavenDemo
+
+@"
 <project xmlns="http://maven.apache.org/POM/4.0.0"
          xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
          xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/POM/4.0.0/xsd/maven-4.0.0.xsd">
@@ -45,13 +47,44 @@ Open `pom.xml` and make sure `<dependencies>` includes `commons-lang3` and `juni
         </dependency>
     </dependencies>
 </project>
+"@ | Set-Content -Encoding Ascii pom.xml
+
+@"
+package com.demo;
+
+import org.apache.commons.lang3.StringUtils;
+
+public class App {
+    public static void main(String[] args) {
+        String text = "DevOps Maven Demo";
+        System.out.println("Original : " + text);
+        System.out.println("Reversed : " + StringUtils.reverse(text));
+    }
+}
+"@ | Set-Content -Encoding Ascii src\main\java\com\demo\App.java
+
+@"
+package com.demo;
+
+import org.junit.Test;
+import static org.junit.Assert.*;
+
+public class AppTest {
+    @Test
+    public void testApp() {
+        String text = "DevOps";
+        assertEquals(6, text.length());
+        assertTrue(text.contains("Dev"));
+    }
+}
+"@ | Set-Content -Encoding Ascii src\test\java\com\demo\AppTest.java
 ```
 
-## Step 3: Source & Test Files
-- **`src\main\java\com\demo\App.java`:** uses `StringUtils.reverse(text)` from `commons-lang3`.
-- **`src\test\java\com\demo\AppTest.java`:** JUnit `@Test` checking `assertEquals(...)`.
+*(Optional: type `code .` to open `Desktop\MavenDemo` in VS Code to inspect/show the folder tree!)*
 
-## Step 4: Run the 3 Maven Build Commands
+> **Note if `maven.compiler.source` error happens on older JDK (e.g., Java 8):** Open `pom.xml` and change `17` to `1.8` in both `<maven.compiler.source>` and `<maven.compiler.target>`.
+
+## Step 3: Run the Maven Build Commands (Inside `Desktop\MavenDemo`)
 1. **Compile code** (creates `.class` files in `target\classes`):
    ```powershell
    mvn compile
@@ -64,6 +97,10 @@ Open `pom.xml` and make sure `<dependencies>` includes `commons-lang3` and `juni
    ```powershell
    mvn package
    dir target
+   ```
+4. *(Optional)* Run your main class:
+   ```powershell
+   mvn exec:java -Dexec.mainClass="com.demo.App"
    ```
 
 > **Show Examiner:** `pom.xml`, `BUILD SUCCESS` for `mvn compile` / `mvn test` / `mvn package`, and the `.jar` inside `target\`.

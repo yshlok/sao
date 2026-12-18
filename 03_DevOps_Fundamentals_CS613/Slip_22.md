@@ -5,7 +5,7 @@
 ## Q.1) Create a simple Java project using Maven, add dependencies, configure `pom.xml`, and compile `[13 M]`
 
 1. Check Maven: `mvn -version`
-2. Open/copy **`Sample_Projects\MavenDemo`** (or run `mvn archetype:generate -DgroupId=com.demo -DartifactId=MavenDemo -DarchetypeArtifactId=maven-archetype-quickstart -DinteractiveMode=false`).
+2. Create `Desktop\MavenDemo` using the copy-paste PowerShell commands in [`00_Maven.md`](00_Maven.md) (creates `pom.xml`, `App.java`, `AppTest.java` on Desktop).
 3. Ensure `pom.xml` has dependencies (`commons-lang3` and `junit`) inside `<dependencies>`.
 4. Compile and verify:
    ```powershell

@@ -4,8 +4,11 @@
 
 ## Q.1) Configure Maven to compile code, run tests, and generate artifacts like JAR files `[13 M]`
 
-### Step-by-Step Instructions (Windows 10)
-1. **Open/copy `Sample_Projects\MavenDemo`** (or generate with `mvn archetype:generate` like Slip 1).
+### Step-by-Step Instructions (Windows 10 PowerShell — Starts on Desktop)
+1. **Create `Desktop\MavenDemo` with `pom.xml`, `App.java`, and `AppTest.java` (see full paste in [`00_Maven.md`](00_Maven.md), or copy `Sample_Projects\MavenDemo` to Desktop).**
+   ```powershell
+   cd $HOME\Desktop\MavenDemo
+   ```
 2. **Verify `pom.xml` has JUnit test dependency:**
    ```xml
    <dependency>
