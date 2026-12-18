@@ -10,33 +10,36 @@
    docker --version
    ```
    *(If not installed: download Docker Desktop for Windows from `docker.com/get-started`, install, restart if needed, and start Docker Desktop.)*
-2. **Create folder & `index.html`:**
+2. **Create `Desktop\DockerHello` with `index.html` and `Dockerfile` (paste in PowerShell):**
    ```powershell
+   cd $HOME\Desktop
    mkdir DockerHello
    cd DockerHello
-   ```
-   Create `index.html`:
-   ```html
+
+   @"
    <!DOCTYPE html>
    <html>
    <head><title>Hello Docker</title></head>
    <body><h1>Hello, World!</h1></body>
    </html>
-   ```
-3. **Create `Dockerfile` (no `.txt` extension) using official Apache (`httpd`) or Nginx base image:**
-   ```dockerfile
+   "@ | Set-Content -Encoding Ascii index.html
+
+   @"
    FROM nginx:alpine
    COPY index.html /usr/share/nginx/html/index.html
+   "@ | Set-Content -Encoding Ascii Dockerfile
+
+   dir
    ```
-4. **Build and tag the Docker image:**
+3. **Build and tag the Docker image:**
    ```powershell
    docker build -t hello-world-web:1.0 .
    ```
-5. **Run the container mapping port `8080` -> `80`:**
+4. **Run the container mapping port `8080` -> `80`:**
    ```powershell
    docker run -d --name hello-container -p 8080:80 hello-world-web:1.0
    ```
-6. **Verify in Browser:** Open **`http://localhost:8080`** -> shows `Hello, World!`.
+5. **Verify in Browser:** Open **`http://localhost:8080`** -> shows `Hello, World!`.
 
 ---
 

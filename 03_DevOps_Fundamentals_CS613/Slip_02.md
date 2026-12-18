@@ -9,30 +9,32 @@
 - Check in PowerShell: `docker --version`
 
 ### Task 1: Dockerfile Creation and Build
-1. **Create a new folder and `index.html`:**
+1. **Create `Desktop\DockerDemo` with `index.html` and `Dockerfile` (paste all in PowerShell):**
    ```powershell
+   cd $HOME\Desktop
    mkdir DockerDemo
    cd DockerDemo
-   ```
-   Create `index.html` inside `DockerDemo`:
-   ```html
+
+   @"
    <!DOCTYPE html>
    <html>
    <head><title>Docker Demo</title></head>
    <body><h1>Hello from Nginx Docker Container!</h1></body>
    </html>
-   ```
-2. **Create a file named `Dockerfile` (exact spelling, NO `.txt` extension!):**
-   ```dockerfile
+   "@ | Set-Content -Encoding Ascii index.html
+
+   @"
    FROM nginx:alpine
    COPY index.html /usr/share/nginx/html/index.html
+   "@ | Set-Content -Encoding Ascii Dockerfile
+
+   dir
    ```
-   *(Tip: In Notepad, choose "All Files" when saving so it doesn't save as `Dockerfile.txt`.)*
-3. **Build and tag the Docker image:**
+2. **Build and tag the Docker image:**
    ```powershell
    docker build -t my-nginx-app:v1 .
+   docker images
    ```
-   Verify image exists: `docker images`
 
 ### Task 2: Running and Managing Containers
 4. **Run the container mapping host port `8080` to container port `80`:**

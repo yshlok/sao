@@ -37,10 +37,20 @@
 
 ## Q.2) Containerize a basic application and deploy it using Docker `[13 M]`
 
-1. Create folder `DockerWeb` with `index.html` (`<h1>Hello from Docker!</h1>`) and `Dockerfile`:
-   ```dockerfile
+1. Create `Desktop\DockerWeb` with `index.html` and `Dockerfile` (paste in PowerShell):
+   ```powershell
+   cd $HOME\Desktop
+   mkdir DockerWeb
+   cd DockerWeb
+
+   @"
+   <h1>Hello from Docker!</h1>
+   "@ | Set-Content -Encoding Ascii index.html
+
+   @"
    FROM nginx:alpine
    COPY index.html /usr/share/nginx/html/index.html
+   "@ | Set-Content -Encoding Ascii Dockerfile
    ```
 2. Build and run container:
    ```powershell

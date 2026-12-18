@@ -1,6 +1,6 @@
 # Master Docker Guide (Covers Slips 02, 10, 11, 12, 22)
 
-One single process satisfies **all 5 Docker slips**:
+One single copy-paste process satisfies **all 5 Docker slips**:
 - **Slip 02:** `nginx` base image + copy HTML to `/usr/share/nginx/html/` + map `8080:80` + stop & remove container.
 - **Slips 10 & 22:** `"Hello, World!"` HTML + official web server image + build, tag, run on `localhost:8080`.
 - **Slips 11 & 12:** Containerize and deploy a basic web app using Docker.
@@ -8,42 +8,43 @@ One single process satisfies **all 5 Docker slips**:
 ---
 
 ## Step 1: Start Docker Desktop (Windows 10)
-1. Open **Docker Desktop** and wait until the bottom-left status is **Engine running** (green).
-2. Open PowerShell / CMD and check:
+1. Open **Docker Desktop** and wait until the bottom-left says **Engine running** (green).
+2. Open **PowerShell** and check:
    ```powershell
    docker --version
    ```
 
-## Step 2: Create Folder, `index.html`, and `Dockerfile`
-*(Ready files are also in `Sample_Projects/DockerHTML/`.)*
+## Step 2: Create Folder + `index.html` + `Dockerfile` (All in One Paste!)
+Run this in PowerShell (creates `Desktop\DockerDemo` with both files inside it — zero `.txt` extension issues):
 
 ```powershell
+cd $HOME\Desktop
 mkdir DockerDemo
 cd DockerDemo
-```
 
-Create **`index.html`**:
-```html
+@"
 <!DOCTYPE html>
 <html>
-<head><title>Docker Web App</title></head>
+<head><title>Docker Web</title></head>
 <body><h1>Hello, World!</h1></body>
 </html>
-```
+"@ | Set-Content -Encoding Ascii index.html
 
-Create **`Dockerfile`** *(exact spelling, NO `.txt` extension!)*:
-```dockerfile
+@"
 FROM nginx:alpine
 COPY index.html /usr/share/nginx/html/index.html
+"@ | Set-Content -Encoding Ascii Dockerfile
+
+dir
 ```
-> **Notepad Trap:** Save as `"All Files"` named `Dockerfile`, otherwise Windows saves `Dockerfile.txt`. Verify with `dir` in PowerShell.
 
 ## Step 3: Build & Tag the Image
+*(Stay inside `Desktop\DockerDemo` and do not miss the `.` at the end!)*
+
 ```powershell
 docker build -t my-nginx-app:v1 .
 docker images
 ```
-*(Do not forget the `.` at the end!)*
 
 ## Step 4: Run Container & Verify in Browser
 ```powershell

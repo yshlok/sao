@@ -6,26 +6,27 @@
 
 ### Step-by-Step Instructions (Windows 10)
 1. Ensure **Docker Desktop** is running (`docker --version`).
-2. Create folder `DockerApp` (or copy `Sample_Projects\DockerHTML`):
+2. Create `Desktop\DockerApp` with `index.html` and `Dockerfile` (paste in PowerShell):
    ```powershell
+   cd $HOME\Desktop
    mkdir DockerApp
    cd DockerApp
-   ```
-3. Create `index.html`:
-   ```html
+
+   @"
    <h1>Hello, Docker! Basic Web App</h1>
-   ```
-4. Create `Dockerfile` (no `.txt` extension):
-   ```dockerfile
+   "@ | Set-Content -Encoding Ascii index.html
+
+   @"
    FROM nginx:alpine
    COPY index.html /usr/share/nginx/html/index.html
+   "@ | Set-Content -Encoding Ascii Dockerfile
    ```
-5. Build the image and deploy the container on port `8080`:
+3. Build the image and deploy the container on port `8080`:
    ```powershell
    docker build -t my-basic-app:latest .
    docker run -d --name basic-app -p 8080:80 my-basic-app:latest
    ```
-6. **Verify:**
+4. **Verify:**
    - Run `docker ps` to show the running container.
    - Open **`http://localhost:8080`** in browser.
 
