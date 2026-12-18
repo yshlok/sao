@@ -2,7 +2,15 @@
 
 **Duration:** 3 Hours | **Marks:** 30 (`Q1 = 13`, `Q2 = 13`, `Viva = 4`) | **OS:** Windows 10
 
-> Open any slip inside [`03_DevOps_Fundamentals_CS613/`](03_DevOps_Fundamentals_CS613/) (`Slip_01.md` to `Slip_25.md`) to read clean, click-by-click instructions in Markdown preview. Ready-to-use files are in [`Sample_Projects/`](03_DevOps_Fundamentals_CS613/Sample_Projects/).
+> **Master Simplified Guides (1 File Covers Every Slip of That Topic!):**
+> - [`00_Git_and_GitHub.md`](03_DevOps_Fundamentals_CS613/00_Git_and_GitHub.md) (Slips 1–5, 10–11, 15, 17–20, 23)
+> - [`00_GitLab.md`](03_DevOps_Fundamentals_CS613/00_GitLab.md) (Slips 6, 7, 25)
+> - [`00_Bitbucket.md`](03_DevOps_Fundamentals_CS613/00_Bitbucket.md) (Slips 5, 6, 8, 9, 13, 14, 15, 17, 21)
+> - [`00_Maven.md`](03_DevOps_Fundamentals_CS613/00_Maven.md) (Slips 1, 4, 9, 16, 22)
+> - [`00_Docker.md`](03_DevOps_Fundamentals_CS613/00_Docker.md) (Slips 2, 10, 11, 12, 22)
+> - [`00_Jenkins_CICD.md`](03_DevOps_Fundamentals_CS613/00_Jenkins_CICD.md) (Slips 3, 7, 8, 12–14, 16, 18, 20–21, 23–25)
+>
+> Individual slip files (`Slip_01.md` to `Slip_25.md`) and [`Sample_Projects/`](03_DevOps_Fundamentals_CS613/Sample_Projects/) are also inside [`03_DevOps_Fundamentals_CS613/`](03_DevOps_Fundamentals_CS613/).
 
 ---
 
