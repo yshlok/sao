@@ -1,179 +1,154 @@
-# CS-605-MJP: Machine Learning Practical — Complete Exam & Viva Cheat Sheet
+# CS-613-MJP: DevOps Fundamentals — Complete Exam, Setup & Viva Guide
 
-**Exam:** Tomorrow (18 Dec 2026) | **Duration:** 3 Hours | **Marks:** 30 (`Q1 = 13`, `Q2 = 13`, `Viva = 4`) | **Tool:** Jupyter Notebook (Python)
+**Duration:** 3 Hours | **Marks:** 30 (`Q1 = 13`, `Q2 = 13`, `Viva = 4`) | **OS:** Windows 10
 
----
-
-## 1. Quick Jupyter Notebook & Lab Survival Tips
-1. Open **Anaconda Navigator -> Jupyter Notebook** (or run `jupyter notebook` in Anaconda Prompt).
-2. Inside each `Slip_XX/` folder you have:
-   - `q1.py` & `q2.py` (plain copy-pasteable Python code with zero comments — copy straight into Jupyter Notebook cells and press **`Shift + Enter`**)
-   - `README.txt` (displays automatically inside each slip folder on GitHub with a short 3–4 line explanation of Q1 and Q2)
-3. **If `mlxtend` is missing (Slips 1, 22, 26):** Run `!pip install mlxtend` inside the first Jupyter cell.
-4. **Always check the CSV file given in the exam lab!**
-   - Run `df = pd.read_csv("filename.csv"); print(df.head()); print(df.columns)` in a quick cell first.
-   - If a column is named `Level` vs `Position Level` or `Price` vs `price`, adjust the column string in `df[['...']]` (or use `df.iloc[:, :-1]` for all input columns and `df.iloc[:, -1]` for the last output column).
-   - If `groceries.csv` has `Transaction, Item` columns instead of comma-separated basket rows, use:
-     `bask = pd.get_dummies(df['Item']).groupby(df['Transaction']).max()`
-   - If `fetch_openml(name='boston', ...)` has no internet in the lab, load the local `boston_houses.csv` with `pd.read_csv("boston_houses.csv")`.
+> Open any slip inside [`03_DevOps_Fundamentals_CS613/`](03_DevOps_Fundamentals_CS613/) (`Slip_01.md` to `Slip_25.md`) to read clean, click-by-click instructions in Markdown preview. Ready-to-use files are in [`Sample_Projects/`](03_DevOps_Fundamentals_CS613/Sample_Projects/).
 
 ---
 
-## 2. Core ML Concepts (Learn These 5 Terms First!)
-- **Supervised Learning:** Data has labeled answers (`y`).
-  - **Regression** predicts a **number** (House Price, Salary, CO2).
-  - **Classification** predicts a **category/class** (Diabetic 1/0, Survived 1/0, Iris species).
-- **Unsupervised Learning:** Data has **no** target label (`y`). Finds hidden groups/patterns (K-Means, Agglomerative Clustering, PCA, Apriori).
-- **`train_test_split(x, y, test_size=0.2)`:** Splits 80% data to train the model and 20% unseen data to test accuracy.
-- **`fit()` vs `predict()` vs `transform()`:**
-  - `fit(xtr, ytr)` = learn from training data.
-  - `predict(xte)` = predict outputs for test/new data.
-  - `fit_transform(xtr)` = compute scaling/encoding on train data AND apply it; on test data we ONLY call `transform(xte)` (so test data doesn't leak into training stats!).
-- **Evaluation Metrics:**
-  - **Regression:** **R² Score** (closer to `1.0` = better fit) and **MSE** (Mean Squared Error — closer to `0` = better).
-  - **Classification:** **Accuracy** (% correct) and **Confusion Matrix** (`[[TN, FP], [FN, TP]]`).
+## 1. Accounts & Tokens to Create BEFORE the Practical Exam
+
+Because you will log in on a **college lab Windows 10 PC**, create these accounts **before going to the exam** and save your usernames + tokens somewhere easy to access (e.g., email/phone/private note):
+
+| # | Platform | Why You Need It | Token / Password Rule on Windows 10 |
+|---|---|---|---|
+| 1 | **GitHub** (`github.com`) | GitHub slips + Jenkins CI/CD + Webhooks | **Personal Access Token (PAT):** Profile -> **Settings > Developer settings > Personal access tokens > Tokens (classic) > Generate new token** -> check **`repo`** -> copy token (`ghp_...`). Needed if `git push` or Jenkins asks for password. |
+| 2 | **GitLab** (`gitlab.com`) | Slips 6, 7, 25 | You can sign up with email or GitHub. If `git push` asks for password: User avatar -> **Edit profile > Access Tokens > Add new token** -> check `read_repository`, `write_repository`. |
+| 3 | **Bitbucket** (`bitbucket.org`) | Slips 5, 6, 8, 9, 13, 14, 15, 17, 21 | Create Atlassian/Bitbucket account + **Workspace**. **Important:** Bitbucket HTTPS `git push` does **NOT** accept your normal login password — create an **App Password / API Token** under **Personal settings > App passwords** (check `Repositories: Read, Write`). |
+| 4 | **ngrok** (`ngrok.com`) | Slips 7, 8, 13, 24, 25 (GitHub Webhook -> local Jenkins) | Free signup -> copy your authtoken (`ngrok config add-authtoken <TOKEN>`). Used to expose `localhost:8080` to GitHub. |
+| 5 | **Docker Hub** (`hub.docker.com`) | Optional (Slips 2, 10, 11, 12, 22) | Useful if Docker Desktop asks you to sign in before pulling `nginx:alpine` or `httpd:2.4`. |
+
+*(Also check if you have a **secondary email** or classmate's Bitbucket email ready for **Slip 14**, which asks you to invite a collaborator with Read/Write access!)*
 
 ---
 
-## 3. All 16 ML Programs Explained (What to Say in Viva)
+## 2. What to Perform BEFORE Going to Practical (90-Min Practice Plan)
 
-### Group A: Data Preprocessing & Visualization
-1. **Null Value Removal (Slips 2, 14, 23):**
-   - `df.isnull().sum()` counts missing (`NaN`) values per column.
-   - `df.dropna()` removes rows containing any missing value. *(Alternative: `df.fillna(df.mean())` fills with mean.)*
-2. **Iris Scatter Plot + Categorical to Numeric (Slips 1, 10):**
-   - ML models only understand numbers, not text (`setosa`, `versicolor`, `virginica`).
-   - `LabelEncoder().fit_transform(df['species'])` converts text categories into `0, 1, 2`.
-   - `plt.scatter(x, y, c=...)` plots 2 features against each other colored by species.
+Even though all 25 slips look long, **there are only 7 workflows**. Practice each one **once** before the exam in this exact order:
 
----
-
-### Group B: Regression (Predicting Numbers)
-3. **Simple Linear Regression (Slips 2, 4, 7, 13, 16, 22):**
-   - Formula: $y = mx + c$ (1 input feature `x`, e.g., Area or Level -> Price or Salary).
-   - `LinearRegression()` finds the best straight line minimizing squared errors.
-4. **Multiple Linear Regression (Slips 3, 5, 15, 17, 21, 27):**
-   - Formula: $y = b_0 + b_1 x_1 + b_2 x_2 + \dots$ (2+ input features like Area, Bedrooms, Age -> Price; or EngineSize, Cylinders, Fuel -> CO2).
-5. **Polynomial Linear Regression (Slips 6, 11, 12, 18, 19, 23, 25, 27):**
-   - Used when data follows a **curve**, not a straight line (like `Salary_positions.csv` where Level 10 CEO jumps to 1,000,000!).
-   - `PolynomialFeatures(degree=4)` creates $x, x^2, x^3, x^4$ columns, then `LinearRegression()` fits a smooth curve.
-   - **Why Polynomial beats Simple Linear on Salary (Slips 12, 19, 23, 27):** Polynomial R² is ~`0.997` vs Simple Linear R² ~`0.669`.
-6. **Ridge & Lasso Regression (Slips 9, 20):**
-   - Regularized linear regression used to prevent **overfitting** by penalizing large weights (`alpha` controls penalty strength).
-   - **Ridge (L2 penalty):** Shrinks coefficients close to zero (keeps all features).
-   - **Lasso (L1 penalty):** Can shrink less important coefficients to **exact zero** (acts as feature selection).
+1. **Drill 1 — Git Local Basics (10 min):** `git init`, `git status`, `git diff`, `git add`, `git commit -m "..."`, `git log --reverse --oneline` *(Covers Slips 1, 4, 15)*.
+2. **Drill 2 — GitHub Branch, PR & Pull (10 min):** Create repo on GitHub -> clone -> `git checkout -b feature` -> push -> Create & Merge Pull Request in browser -> `git checkout main` -> `git pull origin main` *(Covers Slips 2, 3, 5, 10, 11, 17, 18, 19, 20, 23)*.
+3. **Drill 3 — GitLab First-Time Setup (15 min):** Log into `gitlab.com` -> **New project > Create blank project** -> clone -> `git checkout -b feature` -> push -> **Create merge request > Merge** in GitLab UI -> `git pull origin main` *(Covers Slips 6, 7, 25)*.
+4. **Drill 4 — Bitbucket First-Time Setup (15 min):** Log into `bitbucket.org` -> **Create > Repository** -> clone -> `git checkout -b development` -> push -> **Pull requests > Create pull request** -> add reviewer/comment -> **Merge** -> also practice **Repository settings > Repository permissions** (Read -> Write) for Slip 14! *(Covers Slips 5, 6, 8, 9, 13, 14, 15, 17, 21)*.
+5. **Drill 5 — Maven Java Build (10 min):** Copy `Sample_Projects/MavenDemo` -> run `mvn -version`, `mvn compile`, `mvn test`, `mvn package` -> verify `.jar` inside `target/` *(Covers Slips 1, 4, 9, 16, 22)*.
+6. **Drill 6 — Docker Web App (10 min):** Start Docker Desktop -> copy `Sample_Projects/DockerHTML` -> run `docker build -t my-app:v1 .` -> `docker run -d --name web1 -p 8080:80 my-app:v1` -> open `http://localhost:8080` -> `docker stop web1` -> `docker rm web1` *(Covers Slips 2, 10, 11, 12, 22)*.
+7. **Drill 7 — Jenkins CI/CD + Nginx + Webhook (20 min):** Start Jenkins (`http://localhost:8080`) + Nginx -> create Freestyle job -> SCM: Git (`*/main`) -> Build step: Execute Windows batch command (`xcopy /Y index.html "C:\nginx\html\"`) -> run `ngrok http 8080` -> add GitHub Webhook (`https://<ngrok>/github-webhook/`, `application/json`, push event) -> push edit to GitHub and watch auto-deploy! *(Covers Slips 3, 7, 8, 12, 13, 14, 16, 18, 20, 21, 23, 24, 25)*.
 
 ---
 
-### Group C: Classification (Predicting Categories)
-7. **Logistic Regression (Slip 3 — `crash.csv`):**
-   - Despite the name "Regression", it is a **classification** algorithm! Uses the **Sigmoid** curve to output probability `0` to `1` -> classifies `Survived` (`1` or `0`) from `Age` and `Speed`.
-8. **K-Nearest Neighbors — KNN (Slips 5, 12, 26):**
-   - Lazy learner (no training math upfront). Classifies a new point by checking the **K nearest neighbors** (Euclidean distance) and taking a majority vote.
-   - **Finding Optimal K (Slip 26):** Loop `k = 1..20` and pick the `k` with highest test accuracy. Small `k` overfits (noisy); huge `k` underfits.
-   - Always use `StandardScaler()` on datasets like Diabetes because features have different ranges (Glucose ~150 vs Pedigree ~0.5).
-9. **Naive Bayes (Slips 7, 8, 19, 28):**
-   - Based on **Bayes' Theorem**; called "Naive" because it assumes all input features are **independent** of each other.
-   - **`GaussianNB` (Slips 7, 19):** Used for Weather/Tennis tabular data after `LabelEncoder`.
-   - **`MultinomialNB` (Slips 8, 28):** Used for **text classification** (`20 Newsgroups`) after `CountVectorizer` converts text into word-frequency counts.
-10. **Decision Tree (Slips 8, 11, 20, 24):**
-    - Splits data into a tree of `if-else` rules using **Entropy / Information Gain** (or Gini Impurity) to pick the best splitting feature at each node.
-    - Used for **Play Tennis (Slips 8, 20)** and **Banknote Authentication (Slips 11, 24)** (`0 = Genuine`, `1 = Forged`).
-11. **Support Vector Machine — SVM (Slips 9, 21, 24, 28):**
-    - Finds the optimal separating **hyperplane** with the **maximum margin** between classes. Always scale features with `StandardScaler()`.
-    - **Kernels (Slip 28):** `'linear'` (straight line), `'poly'` (curved), `'rbf'` (radial basis — best default for non-linear data), `'sigmoid'`.
+## 3. Common Mistakes & Exam-Day Traps (Read This!)
+
+1. **`Dockerfile.txt` Trap:** Windows Notepad adds `.txt` by default. Always save as `"All Files"` named `Dockerfile`, or verify in PowerShell with `dir` that its name is `Dockerfile` (not `Dockerfile.txt`).
+2. **Jenkins `*/master` vs `*/main`:** Jenkins defaults Branch Specifier to `*/master`, while modern GitHub uses `main`. Always change it to **`*/main`**!
+3. **Jenkins Port `8080` Clash with Docker:** Jenkins runs on `localhost:8080`! So if you run a Docker container *alongside* Jenkins (like Slip 7/13/24), map Docker to **`-p 8081:80`** (not `8080:80`), otherwise port 8080 will fail!
+4. **Git Chronological History (`--reverse`):** Plain `git log` shows newest commits first. When a slip asks for **chronological history** (oldest to newest), run:
+   ```powershell
+   git log --reverse --oneline
+   ```
+5. **Webhook URL Trailing Slash:** GitHub webhook URL for Jenkins MUST end with `/github-webhook/` (including the final `/`), with Content type **`application/json`**.
+6. **Jenkins "Execute shell" vs Windows 10:** Many slips say `"Jenkins Execute shell"`. On Windows 10 Jenkins, select **Execute Windows batch command** (and use `xcopy /Y index.html "C:\nginx\html\"` or `docker ...` commands).
 
 ---
 
-### Group D: Clustering, PCA, Association Rules & Ensembles
-12. **K-Means Clustering (Slips 4, 6, 18, 29):**
-    - Unsupervised! Groups data into `K` clusters around `K` centroids by minimizing distance (**WCSS / inertia**).
-    - **Elbow Method:** Plot WCSS for `K = 1..10`; pick `K` where the curve bends like an elbow.
-    - **Silhouette Score (Slip 29):** Ranges `-1` to `+1`; higher (near `+1`) means better separated clusters.
-13. **Agglomerative Hierarchical Clustering (Slip 2):**
-    - **Bottom-up** clustering: starts with every point as its own cluster and merges closest pairs step-by-step.
-    - Visualized as a tree diagram called a **Dendrogram** (`linkage(..., method='ward')`).
-14. **Principal Component Analysis — PCA (Slips 10, 29):**
-    - Dimensionality reduction: compresses 4 Iris features (`4D`) into 2 uncorrelated **Principal Components (`2D`)** while preserving maximum variance (`explained_variance_ratio_`). Always run `StandardScaler()` before PCA!
-15. **Apriori Algorithm (Slips 1, 22, 26):**
-    - Market Basket Analysis to find which grocery items are bought together (`min_support = 0.25`).
-    - **Support(A):** Fraction of transactions containing A.
-    - **Confidence(A → B):** Probability B is bought when A is bought.
-    - **Lift(A → B):** `> 1` means A and B are positively associated (bought together more than random chance).
-16. **Ensemble Learning (Slip 17 — Diabetes):**
-    - Combines multiple models to beat any single model:
-      - **Bagging (Random Forest):** Many Decision Trees trained in **parallel** on random subsets -> reduces variance.
-      - **Boosting (AdaBoost):** Weak trees trained **sequentially**, each fixing errors of the previous one -> reduces bias.
-      - **Voting:** Combines predictions of different models (`LR`, `RF`, `KNN`) by majority vote.
-      - **Stacking:** Uses a meta-model (`LogisticRegression`) to learn how to combine base model predictions.
+## 4. Quick Command Reference
+
+### Git (Local + Remote)
+```powershell
+git init
+git status
+git diff
+git add <file>                     # or: git add .
+git commit -m "Descriptive message"
+git branch -M main
+git remote add origin <URL>
+git push -u origin main
+
+git checkout -b feature            # create + switch to new branch
+git push -u origin feature
+git checkout main
+git merge feature                  # merge locally
+git pull origin main               # pull remote PR/MR merge
+git log --reverse --oneline        # chronological commit history
+```
+
+### Maven
+```powershell
+mvn -version
+mvn compile      # compiles src/main/java -> target/classes
+mvn test         # runs JUnit tests in src/test/java
+mvn package      # creates target/<artifactId>-<version>.jar
+```
+
+### Docker
+```powershell
+docker --version
+docker build -t my-app:v1 .
+docker images
+docker run -d --name web1 -p 8080:80 my-app:v1
+docker ps
+docker stop web1
+docker rm web1
+docker rmi my-app:v1
+```
 
 ---
 
-### Group E: Neural Networks & Deep Learning (Keras / TensorFlow)
-17. **Two-Layer NN / ANN (Slips 15, 16, 25):**
-    - Hidden layers use **`ReLU`** ($\max(0, x)$) — fast and avoids vanishing gradient.
-    - Binary output layer uses **`Sigmoid`** (outputs probability `0..1`) with loss **`binary_crossentropy`**.
-18. **CNN on MNIST (Slip 14):**
-    - Convolutional Neural Network for **images** (`28x28x1` grayscale digits `0..9`):
-      - `Conv2D` extracts edges/features -> `MaxPooling2D` shrinks size -> `Flatten` converts 2D to 1D -> `Dense(10, softmax)` predicts digit `0..9` (`sparse_categorical_crossentropy`).
-19. **RNN / SimpleRNN on Google Stock Price (Slip 13):**
-    - Recurrent Neural Network for **time-series / sequential data**: uses past 60 days (`MinMaxScaler` `0..1`) to predict next day's price and check if trend is `Increasing` or `Decreasing`.
+## 5. All 25 Slips Quick Lookup
+
+| Slip | Q.1 (13 M) | Q.2 (13 M) | File |
+|---|---|---|---|
+| **01** | Local Git init, stage, descriptive commit | Maven Java project, dependencies, `pom.xml`, `compile` | [Slip_01.md](03_DevOps_Fundamentals_CS613/Slip_01.md) |
+| **02** | Docker Nginx + HTML (`8080:80`), stop & remove | GitHub push + chronological commits | [Slip_02.md](03_DevOps_Fundamentals_CS613/Slip_02.md) |
+| **03** | CI/CD with Jenkins, Git & Local HTTP Server | GitHub branch, merge into `main`, chronological log | [Slip_03.md](03_DevOps_Fundamentals_CS613/Slip_03.md) |
+| **04** | Maven compile, test & JAR artifact | Git `status`, `log`, `diff`, commit, chronological log | [Slip_04.md](03_DevOps_Fundamentals_CS613/Slip_04.md) |
+| **05** | Bitbucket branch, merge, chronological log | GitHub branch, merge, chronological log + `pull` | [Slip_05.md](03_DevOps_Fundamentals_CS613/Slip_05.md) |
+| **06** | GitLab branch, merge, chronological log + `pull` | Bitbucket branch, merge, chronological log + `pull` | [Slip_06.md](03_DevOps_Fundamentals_CS613/Slip_06.md) |
+| **07** | GitLab branch, merge, chronological log + `pull` | Jenkins CI with Webhook + Execute shell deploy | [Slip_07.md](03_DevOps_Fundamentals_CS613/Slip_07.md) |
+| **08** | Bitbucket separate branch, edit file, UI merge | Outline CI/CD pipeline (Jenkins, Git, HTTP server) | [Slip_08.md](03_DevOps_Fundamentals_CS613/Slip_08.md) |
+| **09** | Bitbucket clone, `example.txt`, `feature`, PR review & merge | Explain Maven `pom.xml`, dependencies & automation | [Slip_09.md](03_DevOps_Fundamentals_CS613/Slip_09.md) |
+| **10** | Docker "Hello, World!" HTML on `localhost:8080` | GitHub `project.md`, `feature-branch` -> `main` | [Slip_10.md](03_DevOps_Fundamentals_CS613/Slip_10.md) |
+| **11** | Containerize & deploy basic app using Docker | GitHub `project.md`, `feature-branch` -> `main` | [Slip_11.md](03_DevOps_Fundamentals_CS613/Slip_11.md) |
+| **12** | CI Principles using Jenkins & Git | Containerize & deploy basic app using Docker | [Slip_12.md](03_DevOps_Fundamentals_CS613/Slip_12.md) |
+| **13** | Bitbucket `development` branch + PR review/comment | Automated Deploy: Jenkins, GitHub, Artifacts, Webhook | [Slip_13.md](03_DevOps_Fundamentals_CS613/Slip_13.md) |
+| **14** | Bitbucket Access Controls (Read->Write) + `feature/update-readme` | CI/CD using Jenkins, Git & Local HTTP Server | [Slip_14.md](03_DevOps_Fundamentals_CS613/Slip_14.md) |
+| **15** | Bitbucket `development` branch + PR review/comment | Local Git repo, staging area & descriptive commit | [Slip_15.md](03_DevOps_Fundamentals_CS613/Slip_15.md) |
+| **16** | Maven Java project, dependencies, `pom.xml`, `compile` | CI/CD using Jenkins, Git & Local HTTP Server | [Slip_16.md](03_DevOps_Fundamentals_CS613/Slip_16.md) |
+| **17** | Bitbucket `development` branch + PR review/comment | GitHub push + chronological commit history | [Slip_17.md](03_DevOps_Fundamentals_CS613/Slip_17.md) |
+| **18** | CI Principles using Jenkins & Git | GitHub `project.md`, `feature-branch` -> `main` | [Slip_18.md](03_DevOps_Fundamentals_CS613/Slip_18.md) |
+| **19** | GitHub `project.md`, `feature-branch` -> `main` | GitHub branch, merge, chronological commit history | [Slip_19.md](03_DevOps_Fundamentals_CS613/Slip_19.md) |
+| **20** | CI Principles using Jenkins & Git | GitHub branch, merge, chronological log + `pull` | [Slip_20.md](03_DevOps_Fundamentals_CS613/Slip_20.md) |
+| **21** | Bitbucket separate branch, edit file, UI merge | CI Principles using Jenkins & Git | [Slip_21.md](03_DevOps_Fundamentals_CS613/Slip_21.md) |
+| **22** | Maven Java project, dependencies, `pom.xml`, `compile` | Docker "Hello, World!" HTML on `localhost:8080` | [Slip_22.md](03_DevOps_Fundamentals_CS613/Slip_22.md) |
+| **23** | CI Principles using Jenkins & Git | GitHub push + chronological commit history | [Slip_23.md](03_DevOps_Fundamentals_CS613/Slip_23.md) |
+| **24** | Jenkins CI with Webhook + Execute shell deploy | CI/CD using Jenkins, Git & Local HTTP Server | [Slip_24.md](03_DevOps_Fundamentals_CS613/Slip_24.md) |
+| **25** | GitLab branch, merge, chronological commit history | Jenkins CI with Webhook + Execute shell deploy | [Slip_25.md](03_DevOps_Fundamentals_CS613/Slip_25.md) |
 
 ---
 
-## 4. All 29 Slips Quick Index
-| Slip | Q.1 | Q.2 |
-|---|---|---|
-| **01** | Apriori Groceries (`min_support=0.25`) | Iris Scatter Plot + LabelEncoder |
-| **02** | Simple Linear Reg House Price (remove nulls) | Agglomerative Clustering Wholesale |
-| **03** | Multiple Linear Reg House Price | Logistic Regression `crash.csv` |
-| **04** | K-Means `Mall_Customers.csv` | Simple Linear Reg House Price |
-| **05** | Multiple Linear Reg `FuelConsumption.csv` | KNN on Iris |
-| **06** | Polynomial Reg Boston Housing | K-Means Employees Income (drop nulls) |
-| **07** | Simple Linear Reg `Salary_positions.csv` (11,12) | Naive Bayes Weather |
-| **08** | Multinomial NB 20 Newsgroups | Decision Tree Play Tennis |
-| **09** | Ridge & Lasso `boston_houses.csv` (RM, 5 rooms) | Linear SVM `UniversalBank.csv` |
-| **10** | PCA on Iris | Iris Scatter Plot + LabelEncoder |
-| **11** | Polynomial Reg Boston Housing | Decision Tree Banknote Auth |
-| **12** | KNN on Iris | Simple vs Poly Reg `Salary_positions.csv` |
-| **13** | RNN Google Stock Price Trend | Simple Linear Reg House Price |
-| **14** | CNN on MNIST Digits | Find & Remove Nulls (Own Dataset) |
-| **15** | ANN House Price Above/Below Avg | Multiple Linear Reg House Price |
-| **16** | 2-Layer NN (ReLU + Sigmoid) | Simple Linear Reg Boston Housing |
-| **17** | Ensemble (RF, Boost, Voting, Stack) Diabetes | Multiple Linear Reg House Price |
-| **18** | K-Means on Diabetes | Polynomial Reg `Salary_positions.csv` |
-| **19** | Simple vs Poly Reg `Salary_positions.csv` | Naive Bayes Weather |
-| **20** | Ridge & Lasso `boston_houses.csv` | Decision Tree Play Tennis |
-| **21** | Multiple Linear Reg House Price | Linear SVM `UniversalBank.csv` |
-| **22** | Simple Linear Reg House Price | Apriori Groceries (`min_support=0.25`) |
-| **23** | Simple vs Poly Reg `Salary_positions.csv` | Find & Remove Nulls |
-| **24** | Decision Tree Banknote Auth | Linear SVM `UniversalBank.csv` |
-| **25** | Polynomial Reg House Price | 2-Layer NN (ReLU + Sigmoid) |
-| **26** | KNN Diabetes (Optimal K) | Apriori Groceries (`min_support=0.25`) |
-| **27** | Multiple Linear Reg House Price | Simple vs Poly Reg `Salary_positions.csv` |
-| **28** | Multinomial NB 20 Newsgroups | SVM Iris (All Kernels + Predict) |
-| **29** | PCA Iris (4D->2D + Predict) | K-Means Employees (Elbow + Silhouette) |
+## 6. Top 25 DevOps Viva Questions & Crisp Answers
 
----
-
-## 5. Top 20 Viva Questions (Fast Revision)
-1. **Supervised vs Unsupervised?** Supervised has labels (Regression/Classification); Unsupervised has no labels (Clustering/PCA/Apriori).
-2. **Overfitting vs Underfitting?** Overfitting memorizes training noise (high train acc, low test acc); Underfitting is too simple (low on both).
-3. **Why `train_test_split`?** To evaluate how well the model generalizes on unseen data.
-4. **Why `StandardScaler`?** Scales features to mean `0`, std `1` so large-number columns (like Income/Area) don't dominate distance-based algorithms (KNN, SVM, K-Means, PCA).
-5. **Difference between `StandardScaler` and `MinMaxScaler`?** `StandardScaler` centers around mean 0 / std 1; `MinMaxScaler` squeezes values strictly into `[0, 1]` (used in RNN/images).
-6. **Simple vs Multiple vs Polynomial Regression?** 1 feature line vs 2+ features hyperplane vs curved powers ($x^2, x^3$).
-7. **Ridge vs Lasso?** Ridge (L2) shrinks weights near zero; Lasso (L1) can zero out weights completely (feature selection).
-8. **Why is Logistic Regression used for classification?** It passes the linear output through a **Sigmoid** function to return probability between `0` and `1`.
-9. **What is K in KNN and K-Means?** In **KNN**, K = number of nearest neighbors to vote; in **K-Means**, K = number of clusters to form.
-10. **How do you pick K in K-Means?** Elbow method (look for bend in WCSS plot) and Silhouette Score (pick highest score near `1`).
-11. **Why is Naive Bayes called "Naive"?** Because it naively assumes all input features are independent of one another.
-12. **Entropy vs Gini in Decision Tree?** Both measure node impurity/disorder; Entropy uses $\log_2$, Gini is faster (no logs).
-13. **What is a Kernel in SVM?** A mathematical function (`linear`, `poly`, `rbf`, `sigmoid`) that projects non-linear data into higher dimensions so a hyperplane can separate it.
-14. **What is a Dendrogram?** A tree-like diagram showing hierarchical merges in Agglomerative Clustering.
-15. **What is PCA?** Principal Component Analysis — reduces correlated features into fewer uncorrelated components keeping maximum variance.
-16. **Support vs Confidence in Apriori?** Support = how often items appear overall; Confidence = how often B appears when A is bought.
-17. **Bagging vs Boosting?** Bagging (Random Forest) trains trees in parallel independently; Boosting (AdaBoost) trains sequentially fixing past mistakes.
-18. **ReLU vs Sigmoid vs Softmax?** ReLU ($\max(0,x)$) for hidden layers; Sigmoid (`0..1`) for binary output; Softmax (probabilities summing to 1) for multi-class output (like 10 digits in MNIST).
-19. **CNN vs RNN?** CNN uses spatial filters (`Conv2D`) for images; RNN has memory loops for sequential/time-series data.
-20. **What is an Epoch vs Batch Size?** 1 Epoch = 1 full pass over the entire training dataset; Batch Size = number of samples processed before updating weights once.
+1. **What is DevOps?** A culture and set of practices combining Software Development (Dev) and IT Operations (Ops) to deliver software faster and reliably using automation (CI/CD).
+2. **What are the stages of a DevOps lifecycle?** Plan -> Code -> Build -> Test -> Release -> Deploy -> Operate -> Monitor.
+3. **What is Version Control (VCS)?** A system that tracks changes to files over time so you can collaborate, branch, and roll back to earlier versions.
+4. **Difference between Git and GitHub / GitLab / Bitbucket?** **Git** is the local distributed version control tool installed on your PC; **GitHub, GitLab, and Bitbucket** are cloud platforms for hosting remote Git repositories with web UIs for Pull/Merge Requests.
+5. **What is the Staging Area (`git add`)?** An intermediate area between your working directory and repository history where you pick exactly which changes go into the next commit.
+6. **Difference between `git diff` and `git status`?** `git status` shows *which files* are untracked, modified, or staged; `git diff` shows the exact *line-by-line changes* inside modified files.
+7. **Difference between `git fetch` and `git pull`?** `git fetch` only downloads new commits from the remote without modifying your files; `git pull` = `git fetch` + `git merge`.
+8. **Difference between `git clone` and `git init`?** `git init` turns an existing local folder into a new Git repo; `git clone` copies an existing remote repository onto your computer.
+9. **What is a Branch and why use it?** A branch is an independent line of development so you can work on a new feature without breaking the stable `main` branch.
+10. **What is a Pull Request (PR) / Merge Request (MR)?** A request on GitHub/Bitbucket (PR) or GitLab (MR) asking to review and merge your feature branch changes into `main`.
+11. **What is Apache Maven?** A Java build automation and dependency management tool.
+12. **What is `pom.xml`?** **Project Object Model** — the XML configuration file in Maven containing project coordinates (`groupId`, `artifactId`, `version`), dependencies, and build plugins.
+13. **What are `mvn compile`, `mvn test`, and `mvn package`?** `compile` compiles Java source to `.class` files; `test` runs JUnit tests; `package` bundles the project into a `.jar` (or `.war`) artifact in `target/`.
+14. **Where does Maven download dependencies from and store them?** Downloads from **Maven Central Repository** and caches them locally in the user's `.m2` folder.
+15. **What is Containerization?** Packaging an application along with its libraries and runtime dependencies into one lightweight, isolated unit called a container so it runs the same everywhere.
+16. **Docker Image vs Docker Container?** An **Image** is a read-only template/blueprint built from a `Dockerfile`; a **Container** is a live, running instance of that image.
+17. **Container vs Virtual Machine (VM)?** A VM virtualizes full hardware and runs a heavy guest OS; a Container shares the host OS kernel, making it lightweight and fast to start.
+18. **What is a `Dockerfile`?** A text script of instructions (`FROM`, `COPY`, `RUN`, `CMD`) used by `docker build` to create a Docker image.
+19. **Explain `-d` and `-p 8080:80` in `docker run`.** `-d` runs the container in **detached** (background) mode; `-p 8080:80` maps host port `8080` to container port `80`.
+20. **What is Jenkins?** An open-source automation server used to build, test, and deploy projects automatically (CI/CD).
+21. **Difference between CI and CD?** **Continuous Integration (CI)** automatically builds and tests code on every commit/push; **Continuous Delivery/Deployment (CD)** automatically deploys the tested artifact to a server or container.
+22. **What is a Webhook vs SCM Polling in Jenkins?** **Poll SCM** makes Jenkins ask GitHub repeatedly on a schedule (`* * * * *`); a **Webhook** makes GitHub instantly push a notification to Jenkins (`<url>/github-webhook/`) the moment code is pushed.
+23. **Why do we use `ngrok` with local Jenkins?** Because Jenkins runs on `localhost:8080` (private to your PC); `ngrok` creates a public HTTPS tunnel so GitHub on the internet can send webhooks to your local Jenkins.
+24. **What is a Freestyle Project vs Pipeline in Jenkins?** A **Freestyle Project** is configured via GUI forms (SCM, Triggers, Build Steps); a **Pipeline** defines stages (`Build`, `Test`, `Deploy`) in code (`Jenkinsfile`).
+25. **What are `Archive the artifacts` and `Post-build Actions` in Jenkins?** Steps that run after the build finishes — e.g., saving output files (`.jar`, `index.html`) for download or notifying GitHub of build success/failure.
